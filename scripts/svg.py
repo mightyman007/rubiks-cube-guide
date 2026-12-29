@@ -12,20 +12,24 @@ from pathlib import Path
 
 from cube_engine import Cube
 
+# Dark-theme palette matching the explaining-with-diagrams template.
 PALETTE = {
-    "W": "#f8fafc",
+    "W": "#f1f5f9",
     "Y": "#fde047",
-    "G": "#16a34a",
-    "B": "#2563eb",
-    "R": "#dc2626",
-    "O": "#f97316",
-    "?": "#94a3b8",
+    "G": "#22c55e",
+    "B": "#3b82f6",
+    "R": "#ef4444",
+    "O": "#fb923c",
+    "?": "#64748b",
 }
-GREY = "#e2e8f0"
-GREY_STROKE = "#cbd5e1"
-INK = "#0f172a"
-MUTED = "#64748b"
-HIGHLIGHT = "#f59e0b"
+GREY = "#1e293b"
+GREY_STROKE = "#334155"
+INK = "#e2e8f0"
+MUTED = "#94a3b8"
+HIGHLIGHT = "#fbbf24"
+STICKER_STROKE = "#0b1220"
+FACE_STROKE = "#334155"
+DIAGRAM_BG = "#0f172a"
 FONT = "system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
 
 COS30 = math.cos(math.radians(30))
@@ -176,7 +180,7 @@ def _sticker_style(style: Style | None, pos, normal, colour) -> tuple[str, str, 
     fill = PALETTE.get(colour, "#94a3b8")
     if hl:
         return fill, HIGHLIGHT, 3.2, "1"
-    return fill, INK, 1.1, "1"
+    return fill, STICKER_STROKE, 1.1, "1"
 
 
 def iso_panel(
@@ -251,7 +255,7 @@ def iso_panel(
                    (origin[0] + v[0], origin[1] + v[1], origin[2] + v[2])]
         pts = [project(p) for p in corners]
         d = "M " + " L ".join(f"{_fmt(x)} {_fmt(y)}" for x, y in pts) + " Z"
-        parts.append(f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="1.8" stroke-linejoin="round"/>')
+        parts.append(f'<path d="{d}" fill="none" stroke="{FACE_STROKE}" stroke-width="1.8" stroke-linejoin="round"/>')
 
     svg = f'<g>{"".join(parts)}{_label_block(Panel("", w, h, label, sublabel), w / 2, h + 20)}</g>'
     return Panel(svg, w, h + _label_height(label, sublabel), label, sublabel)
@@ -408,7 +412,8 @@ def write_strip(
     footer: str = "",
     max_width: float = 1400,
     gap: float = 34,
-    background: str = "#ffffff",
+    background: str = DIAGRAM_BG,
+    aria_label: str = "",
 ) -> None:
     """Lay panels out left-to-right, wrapping into rows, with arrows between them."""
     path = Path(path)
@@ -473,7 +478,8 @@ def write_strip(
 
     svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {_fmt(width)} {_fmt(height)}" '
-        f'width="{_fmt(width)}" height="{_fmt(height)}" role="img">'
+        f'width="{_fmt(width)}" height="{_fmt(height)}" role="img" '
+        f'aria-label="{escape(aria_label or title or footer or "Rubik\'s cube diagram")}">'
         f'<rect width="100%" height="100%" fill="{background}"/>'
         f'{"".join(parts)}</svg>\n'
     )

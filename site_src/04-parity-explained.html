@@ -1,0 +1,122 @@
+  <section class="card">
+    <div class="section-head"><div class="badge">1</div><h2>The Big Idea: Benches with riders</h2></div>
+    <p class="lead">Picture each edge as a bench with three seats. The left seat, the middle seat, and the right seat.
+      On a 5×5, three different riders sit on each bench. On a 3×3, the bench has only one rider.</p>
+    <figure class="diagram">
+      {{diagram:05-oll-parity-recognition}}
+      <figcaption>Left: a normal 3×3 roof, one rider per bench. Right: a 5×5 bench whose two outer riders traded seats.</figcaption>
+    </figure>
+    <p class="lead"><strong>Parity</strong> is a state that is legal on a big cube but impossible on a 3×3.
+      It is not a broken cube. It is just a strange seating plan.</p>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">2</div><h2>What edge parity really is</h2></div>
+    <p class="lead">On a 3×3, one rider sits on each bench. A lone rider can never flip over by himself.
+      It would break the cube's rules.</p>
+    <p class="lead">On a 5×5, the two outer riders are free to trade seats with each other. The middle rider stays put.
+      The whole bench now <em>looks</em> flipped. But only the two outer seats are wrong.</p>
+    <figure class="diagram">
+      {{diagram:04-two-wings}}
+      <figcaption>Only the two orange-outlined wings are wrong. The midge in the middle is still in its seat.</figcaption>
+    </figure>
+    <div class="callout blue">
+      <p><strong>That is all parity is:</strong> two outer riders swapped seats on one bench. Everything else —
+        corners, walls, other trains — can already be solved.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">3</div><h2>Which cubes have which parity?</h2></div>
+    <p class="lead">Not every cube can do every trick. The number of seats per bench decides.</p>
+    <table class="glossary">
+      <thead><tr><th>Cube</th><th>Edge parity (one flipped edge)</th><th>PLL parity (two benches swapped)</th></tr></thead>
+      <tbody>
+        <tr><td>3×3</td><td>impossible. One rider per bench.</td><td>impossible. Centres are fixed.</td></tr>
+        <tr><td>5×5</td><td><strong>yes.</strong> Two wings can swap.</td><td><strong>no.</strong> Fixed centres and midges keep it a true 3×3.</td></tr>
+        <tr><td>4×4</td><td>yes.</td><td><strong>yes.</strong> No fixed centres, no midges.</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">After you fix edge parity, a 5×5 never shows any other parity. Every case left on the yellow roof is a
+      normal 3×3 case.</p>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">4</div><h2>Which parity am I looking at?</h2></div>
+    <p class="lead">Ask these questions in order. Each answer sends you to the right recipe.</p>
+    <div class="steps">
+      <div class="step"><span class="icon">🧱</span><h3>Walls and trains done?</h3><p>All six walls solid, all twelve trains joined. If not, finish page 3 first.</p></div>
+      <div class="arrow">➡️</div>
+      <div class="step"><span class="icon">🚩</span><h3>Exactly one edge flipped?</h3><p>Yes: that is 5×5 edge parity. Go to page 5.</p></div>
+      <div class="arrow">➡️</div>
+      <div class="step"><span class="icon">🔁</span><h3>Two edges look swapped?</h3><p>Corners wrong too? That is a T perm. Corners fine? That is a U perm. Go to page 6.</p></div>
+      <div class="arrow">➡️</div>
+      <div class="step"><span class="icon">🎉</span><h3>Anything else?</h3><p>It is a normal 3×3 case. Use the yellow roof steps on page 2.</p></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">5</div><h2>Word Decoder 🔎</h2></div>
+    <p class="lead">When cubers talk about parity, here is what they really mean:</p>
+    <table class="glossary">
+      <thead><tr><th>Word</th><th>Plain meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Parity</td><td>A state that is legal on a big cube but not on a 3×3.</td></tr>
+        <tr><td>Edge parity</td><td>Two wings swapped on one edge. Also called OLL parity.</td></tr>
+        <tr><td>OLL</td><td>Orientation of the last layer. Getting the roof colours facing up.</td></tr>
+        <tr><td>PLL</td><td>Permutation of the last layer. Putting the last pieces in place.</td></tr>
+        <tr><td>Wing</td><td>An outer car of a 5×5 edge. An outer seat on the bench.</td></tr>
+        <tr><td>Midge</td><td>The middle car. One rider who acts like a 3×3 edge.</td></tr>
+        <tr><td>Tredge</td><td>A finished three-car edge: wing, midge, wing.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">▶</div><h2>Watch It Click Into Place</h2></div>
+    <p class="lead">Both videos show the parity case on real cubes. Watch how messy the middle looks. That is normal.</p>
+    <div class="watch-grid">
+      <div class="watch-item">
+        <details class="player">
+          <summary><span class="play">▶</span> 4X4 and 5X5 Parity Tutorial (Made Easy in 3 mins) <span class="chan">M Cuberzz</span></summary>
+          <div class="vwrap"><iframe src="https://www.youtube-nocookie.com/embed/vBaYJ7a-Bb4?rel=0&modestbranding=1" title="4X4 and 5X5 Parity Tutorial (Made Easy in 3 mins) by M Cuberzz" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        </details>
+        <a class="yt-link" href="https://www.youtube.com/watch?v=vBaYJ7a-Bb4" target="_blank" rel="noopener">Open on YouTube ↗</a>
+        <p class="watch-for"><strong>Watch for:</strong> him turning inner layers, not whole faces. That is the slice move <code>2R</code>.</p>
+      </div>
+      <div class="watch-item">
+        <details class="player">
+          <summary><span class="play">▶</span> 4x4 &amp; 5x5 Rubik's Cube OLL Parity Tutorial <span class="chan">Cuber Stu</span></summary>
+          <div class="vwrap"><iframe src="https://www.youtube-nocookie.com/embed/IvW1Ee9g2Nc?rel=0&modestbranding=1" title="4x4 and 5x5 Rubik's Cube OLL Parity Tutorial by Cuber Stu" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        </details>
+        <a class="yt-link" href="https://www.youtube.com/watch?v=IvW1Ee9g2Nc" target="_blank" rel="noopener">Open on YouTube ↗</a>
+        <p class="watch-for"><strong>Watch for:</strong> the single flipped edge on the roof before the dance starts.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">🛠️</div><h2>Try It: make parity on purpose</h2></div>
+    <p class="lead">You can flip an edge on a solved 5×5 with one recipe. Then flip it back the same way.
+      This proves the recipe only swaps two seats.</p>
+    <pre class="lab-box"><span class="c"># start with a fully solved 5x5</span>
+2R2 B2 U2 2L U2 2R' U2 2R U2 F2 2R F2 2L' B2 2R2
+
+<span class="c"># the front-top edge now looks flipped. everything else is fine.</span>
+<span class="c"># do the exact same recipe again.</span>
+2R2 B2 U2 2L U2 2R' U2 2R U2 F2 2R F2 2L' B2 2R2
+
+<span class="c"># cube is solved again</span></pre>
+    <ul class="todo">
+      <li>Done when: the first run creates one flipped edge and the second run solves it.</li>
+      <li>Done when: you can say why the walls were never touched. Only layers <code>2R</code> and <code>2L</code> moved.</li>
+    </ul>
+  </section>
+
+  <div class="takeaway">
+    <h2>The Whole Thing in One Breath 🪑</h2>
+    <p>Think of each 5×5 edge as a three-seat bench: two outer riders and a middle rider. Edge parity is just the two outer
+      riders swapping seats, so the bench looks flipped. A 3×3 bench has one rider, so that can never happen.
+      A 5×5 has no PLL parity because its fixed centres and middle riders keep it behaving like a true 3×3 after reduction.
+      A 4×4 can have both.</p>
+  </div>

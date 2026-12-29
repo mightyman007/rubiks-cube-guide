@@ -1,125 +1,119 @@
-# Rubik's Cube Guide — 3×3 beginner method + 5×5 reduction & parity
+# Rubik's Cube, Explained with Pictures 🧩
 
-A beginner-friendly, picture-first guide to solving the **3×3** and **5×5** Rubik's Cube:
+**A picture-first guide to solving the 3×3 and 5×5 Rubik's Cube — explained as if you've never touched a cube before.**
 
-- **3×3:** the classic layer-by-layer beginner method (white cross → first layer → middle layer → yellow last layer), with only a handful of short algorithms.
-- **5×5:** the reduction method (centres → edge pairing → solve like a 3×3), including the move notation that trips everyone up.
-- **Parity, finally explained plainly:** what 5×5 **edge (OLL) parity** actually is, why it can happen, how to recognise it in one glance, and a verified algorithm shown step-by-step across before/after pictures.
-- **And the honest bit about "PLL parity":** a 5×5 does **not** have PLL parity — [chapter 6](docs/06-pll-parity.md) explains why, covers the 4×4 case, and shows the normal 3×3 cases it is usually confused with.
+**Live site:** https://mightyman007.github.io/rubiks-cube-guide/
 
-Every diagram is generated from a real cube simulator (`scripts/`), and every algorithm taught here is machine-verified to produce the pictured result. No prior cubing knowledge is assumed beyond being able to hold a cube.
+Every idea starts with one plain-English picture. No jargon wall. No 50-algorithm dump. Just one metaphor world per page,
+one short verified video, one tiny safe exercise, and then the real cubing words in a decoder.
 
-> **New here?** Read [Cube basics & notation](docs/01-cube-basics.md) first, then work through the chapters in order.
+- **3×3:** layer-by-layer beginner method in 7 steps, with a handful of short recipes.
+- **5×5:** reduction method — build six tiled walls, couple twelve three-car trains, then solve it like a 3×3.
+- **Parity, finally simple:** what 5×5 edge parity really is (two outer riders swapped seats on one bench), how to spot it,
+  and a verified recipe shown checkpoint by checkpoint.
+- **The honest PLL parity page:** a 5×5 does **not** have PLL parity. Learn why, see real 4×4 PLL parity, and fix the
+  normal 3×3 cases it gets confused with.
 
----
-
-## Contents
-
-| # | Chapter | What you'll learn |
-|---|---------|-------------------|
-| 0 | **This page** | Quick-start, notation table, video credits |
-| 1 | [Cube basics & notation](docs/01-cube-basics.md) | Pieces, colours, how to hold the cube, reading moves |
-| 2 | [Solve the 3×3](docs/02-3x3-beginner.md) | Layer-by-layer beginner method in 7 steps |
-| 3 | [Solve the 5×5: reduction](docs/03-5x5-reduction.md) | Centres, edge pairing, wide-move notation, common traps |
-| 4 | [Parity explained](docs/04-parity-explained.md) | Why a 5×5 can have a single flipped edge (and a 3×3 cannot) |
-| 5 | [OLL / edge parity](docs/05-oll-parity.md) | Recognise it, fix it: algorithm + 5 checkpoint diagrams |
-| 6 | [PLL parity (and why the 5×5 doesn't have it)](docs/06-pll-parity.md) | 4×4 PLL parity vs. 5×5 lookalikes; T perm and U perm |
-| 7 | [Cheat sheet & troubleshooting](docs/07-cheatsheet.md) | All algorithms in one place, plus "what went wrong?" fixes |
+Every diagram comes from a real cube simulator. Every algorithm is machine-checked to do what the page says. Every video ID
+is checked against YouTube's oEmbed endpoint before shipping.
 
 ---
 
-## Notation in 30 seconds
+## Start here
 
-A move is a letter for the face you turn (as you look at that face): **U**p, **D**own, **L**eft, **R**ight, **F**ront, **B**ack.
+| # | Page | What you get |
+|---|------|--------------|
+| — | [Hub](https://mightyman007.github.io/rubiks-cube-guide/) | The big idea, word decoder, video credits |
+| 1 | [Cube basics](docs/01-cube-basics.html) | A town with six districts: pieces, colours, clockwise, notation |
+| 2 | [Solve the 3×3](docs/02-3x3-beginner.html) | Build a tiny house: ground floor → middle → yellow roof |
+| 3 | [Solve the 5×5](docs/03-5x5-reduction.html) | Tiled walls and three-car trains |
+| 4 | [Parity explained](docs/04-parity-explained.html) | Three-seat benches: why parity is legal on big cubes |
+| 5 | [5×5 edge parity](docs/05-oll-parity.html) | The fix, five checkpoints, memory aid |
+| 6 | [PLL parity & lookalikes](docs/06-pll-parity.html) | Why the 5×5 has none; T perm and U perm |
+| 7 | [Cheat sheet](docs/07-cheatsheet.html) | Every recipe and troubleshooting fix on one page |
 
-| Move | Meaning |
-|------|---------|
-| `R` | Turn the right face **clockwise** 90° |
-| `R'` | Turn the right face **counter-clockwise** 90° (the apostrophe means "reverse") |
-| `R2` | Turn the right face 180° |
-| `Rw` | Turn the **two** rightmost layers together (wide move) |
-| `3Rw` | Turn the **three** rightmost layers (5×5: `3Rw` is three of the five layers) |
-| `2R` | Turn **only the 2nd layer** from the right (an inner slice, no outer face) |
-| `x`, `y`, `z` | Rotate the **whole cube** like `R`, `U`, `F` respectively (`x'` = opposite way) |
-
-Moves are read left to right. An algorithm like `R U R' U'` means: turn R, then U, then the right face back, then the top back.
-
-See [Cube basics](docs/01-cube-basics.md) for the pictured version, and [chapter 3](docs/03-5x5-reduction.md) for the 5×5-wide-move pictures.
+Local preview (after cloning): open `index.html` in a browser, or run `python3 -m http.server` in the repo root.
 
 ---
 
-## Quick-start
+## How the pages are made
 
-**3×3 (≈ 10 min video):** watch J Perm's beginner tutorial below and follow [chapter 2](docs/02-3x3-beginner.md) as your written reference.
+The site follows the **explaining-with-diagrams** house style (the same style as
+[homelab-from-scratch](https://mightyman007.github.io/homelab-from-scratch/)):
 
-[![Watch: J Perm — Learn How to Solve a Rubik's Cube in 10 Minutes (Beginner Tutorial)](https://img.youtube.com/vi/7Ron6MN45LY/hqdefault.jpg)](https://www.youtube.com/watch?v=7Ron6MN45LY&t=20s)
+- **One metaphor spine per page** — six-district town, tiny house, three-car trains, three-seat benches.
+- **Dark theme by default**, self-contained HTML pages: inline CSS, inline SVG, no JavaScript.
+- **Every card has a diagram**, a one-sentence caption, and short sentences (reading grade ≈ 4).
+- **Word Decoder 🔎** — plain words first, real terms in the table.
+- **Watch It Click Into Place ▶** — lazy `<details>` embeds from `youtube-nocookie.com`, plus a plain link and a "Watch for:" hint.
+- **Try It 🛠️** — a tiny reversible exercise with a checkable "Done when" box.
+- **The Whole Thing in One Breath** — the page in one closing paragraph.
 
-**5×5 (reduction + parity):** watch J Perm's 8-minute 5×5 tutorial below and follow [chapter 3](docs/03-5x5-reduction.md), then keep [chapter 5](docs/05-oll-parity.md) handy for the last edge.
+### Repository layout
 
-[![Watch: J Perm — Learn How to Solve a 5x5 in 8 Minutes (Beginner Tutorial)](https://img.youtube.com/vi/d1I-jJlVwB4/hqdefault.jpg)](https://www.youtube.com/watch?v=d1I-jJlVwB4&t=0s)
+```
+rubiks-cube-guide/
+├── index.html                      ← built hub page (GitHub Pages entry)
+├── docs/
+│   ├── 01-cube-basics.html         ← built chapter pages (self-contained)
+│   └── … 02 … 07
+├── site_src/                       ← page content fragments (edit these)
+│   ├── index.html
+│   └── 01-cube-basics.html … 07-cheatsheet.html
+├── assets/diagrams/                ← generated dark-theme SVGs (inlined at build time)
+├── scripts/
+│   ├── cube_engine.py              ← dependency-free N×N cube simulator
+│   ├── svg.py                      ← SVG renderer (dark palette, nets, isometric views)
+│   ├── diagrams.py                 ← diagram definitions + algorithm checks
+│   ├── generate_diagrams.py        ← regenerate assets/diagrams/*.svg
+│   ├── build_site.py               ← build index.html + docs/*.html from site_src/
+│   ├── verify_guide.py             ← verify algorithms, pages, links, videos, reading level
+│   └── LICENSE                     ← MIT (scripts only)
+├── AGENTS.md                       ← instructions for AI agents working in this repo
+├── CONTRIBUTING.md
+├── LICENSE                         ← CC BY-SA 4.0 (text + diagrams)
+└── .github/workflows/verify.yml
+```
+
+### Local commands
+
+```bash
+# 1. rebuild the dark-theme diagrams (runs algorithm checks first)
+python3 scripts/generate_diagrams.py
+
+# 2. rebuild the self-contained HTML pages from site_src/
+python3 scripts/build_site.py
+
+# 3. full check: algorithms, HTML balance, SVG accessibility, local links,
+#    diagram/site regeneration, video embeds, reading level
+python3 scripts/verify_guide.py
+
+# 4. also check every video link is live (needs internet)
+python3 scripts/verify_guide.py --online
+```
+
+Only the Python standard library is required. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a card, diagram,
+algorithm, or video.
 
 ---
 
 ## Video credits
 
-All videos below are the work of their creators and are **linked, not rehosted**. Thumbnails are hot-linked from YouTube's image servers. Huge thanks to these cubers — go give them a like and subscribe.
+All videos are the work of their creators and are **linked and embedded from YouTube, never rehosted**.
+Huge thanks to these cubers — go give them a like and subscribe.
 
 | Creator | Video | Used for |
 |---------|-------|----------|
-| **J Perm** | [Learn How to Solve a Rubik's Cube in 10 Minutes (Beginner Tutorial)](https://www.youtube.com/watch?v=7Ron6MN45LY) | Chapter 2, every 3×3 step (timestamps below) |
-| **J Perm** | [Beginner Method Rubik's Cube Example Solve](https://www.youtube.com/watch?v=DepFQpJ5KqU) | Chapter 2, watching a full beginner solve |
-| **J Perm** | [Learn How to Solve a 5x5 in 8 Minutes (Beginner Tutorial)](https://www.youtube.com/watch?v=d1I-jJlVwB4) | Chapter 3, centres, edge pairing, parity |
-| **J Perm** | [5x5 Beginner Method — Full Example Solve](https://www.youtube.com/watch?v=XrnMAf5R3oE) | Chapter 3, full 5×5 example |
-| **M Cuberzz** | [4X4 and 5X5 Parity Tutorial (Made Easy in 3 mins)](https://www.youtube.com/watch?v=vBaYJ7a-Bb4) | Chapter 5, quick parity walkthrough |
-| **Cuber Stu** | [4x4 & 5x5 Rubik's Cube OLL Parity Tutorial](https://www.youtube.com/watch?v=IvW1Ee9g2Nc) | Chapter 5, slow parity demonstration |
-| **J Perm** | [Rubik's Cube: Easy 2-Look PLL Tutorial (Beginner CFOP)](https://www.youtube.com/watch?v=f_Yor-ydZjs) | Chapter 6, normal 3×3 PLL cases |
+| **J Perm** | [Learn How to Solve a Rubik's Cube in 10 Minutes (Beginner Tutorial)](https://www.youtube.com/watch?v=7Ron6MN45LY) | Hub, basics, every 3×3 step |
+| **J Perm** | [Beginner Method Rubik's Cube Example Solve](https://www.youtube.com/watch?v=DepFQpJ5KqU) | 3×3 full example solve |
+| **J Perm** | [Learn How to Solve a 5x5 in 8 Minutes (Beginner Tutorial)](https://www.youtube.com/watch?v=d1I-jJlVwB4) | 5×5 reduction and parity |
+| **J Perm** | [5x5 Beginner Method — Full Example Solve](https://www.youtube.com/watch?v=XrnMAf5R3oE) | 5×5 full example solve |
+| **M Cuberzz** | [4X4 and 5X5 Parity Tutorial (Made Easy in 3 mins)](https://www.youtube.com/watch?v=vBaYJ7a-Bb4) | Parity explained |
+| **Cuber Stu** | [4x4 & 5x5 Rubik's Cube OLL Parity Tutorial](https://www.youtube.com/watch?v=IvW1Ee9g2Nc) | Edge parity fix |
+| **J Perm** | [Rubik's Cube: Easy 2-Look PLL Tutorial (Beginner CFOP)](https://www.youtube.com/watch?v=f_Yor-ydZjs) | PLL parity lookalikes |
 
-J Perm's 3×3 video chapters: `0:20` white cross · `1:44` first layer · `4:00` second layer · `5:45` top cross · `6:28` top cross side colours · `7:18` move the corners · `8:21` final step.
-J Perm's 5×5 video chapters: `0:00` first centre bars · `1:24` last bar · `2:30` restore centres · `4:19` edge pairing · `5:04` lift into top layer · `6:26` parity algorithm.
-
----
-
-## Repository layout
-
-```
-rubiks-cube-guide/
-├── README.md                      ← you are here (hub, notation, video credits)
-├── CONTRIBUTING.md                ← how to add a step, diagram, or video
-├── LICENSE                        ← CC BY-SA 4.0 (text + diagrams)
-├── docs/
-│   ├── 01-cube-basics.md          ← pieces, colours, notation
-│   ├── 02-3x3-beginner.md         ← 3×3 layer-by-layer in 7 steps
-│   ├── 03-5x5-reduction.md        ← centres, edge pairing, 3×3 stage
-│   ├── 04-parity-explained.md     ← why parity happens + decision flowchart
-│   ├── 05-oll-parity.md           ← 5×5 edge parity: recognise + fix
-│   ├── 06-pll-parity.md           ← 4×4 PLL parity, 5×5 “no PLL parity”, lookalikes
-│   └── 07-cheatsheet.md           ← every algorithm + troubleshooting
-├── assets/
-│   └── diagrams/                  ← generated SVGs (rendered by GitHub)
-├── scripts/
-│   ├── cube_engine.py             ← dependency-free N×N cube simulator
-│   ├── svg.py                     ← SVG renderer (nets, faces, isometric views)
-│   ├── diagrams.py                ← diagram definitions + algorithm checks
-│   ├── generate_diagrams.py       ← regenerate all SVGs
-│   ├── verify_guide.py            ← check links, images, algorithms, docs
-│   └── LICENSE                    ← MIT (scripts only)
-└── .github/workflows/verify.yml   ← CI: regenerate + verify on every PR
-```
-
-## Editing diagrams or algorithms
-
-```bash
-# rebuild every SVG in assets/diagrams/ (verifies algorithms first)
-python3 scripts/generate_diagrams.py
-
-# full check: image links, regenerated output, algorithm strings in docs, video links
-python3 scripts/verify_guide.py
-```
-
-Only the Python standard library is required. See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## License
+## Licence
 
 - Guide text and diagrams: **[Creative Commons Attribution-ShareAlike 4.0](LICENSE)** (CC BY-SA 4.0).
 - Code in [`scripts/`](scripts/): **[MIT](scripts/LICENSE)**.
-- Linked videos belong to their creators; thumbnail images are served by YouTube.
+- Linked videos belong to their creators.

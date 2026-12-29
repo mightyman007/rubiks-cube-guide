@@ -1,0 +1,132 @@
+  <section class="card">
+    <div class="section-head"><div class="badge">1</div><h2>The Big Idea: The 5×5 has no PLL parity</h2></div>
+    <p class="lead">Here is the short answer. A 5×5 has no PLL parity. Zero. None.
+      Once edge parity is fixed, every case on the yellow roof is a normal 3×3 case.</p>
+    <p class="lead">Why? Think back to the benches. A 5×5 keeps two anchors from the 3×3:</p>
+    <ul>
+      <li><strong>Fixed centre tiles.</strong> The middle tile of each wall never moves. Face colours stay anchored.</li>
+      <li><strong>A middle rider on every bench.</strong> The midge behaves exactly like a 3×3 edge.</li>
+    </ul>
+    <p class="lead">So the corners, the midges, and the fixed tiles still follow 3×3 rules. You can never swap just two of them.
+      The only extra freedom lives in the wings. That is edge parity, which you already fixed.</p>
+    <table class="glossary">
+      <thead><tr><th>Cube</th><th>Edge parity</th><th>PLL parity</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>3×3</td><td>no</td><td>no</td><td>one rider per bench, fixed centres</td></tr>
+        <tr><td>5×5</td><td><strong>yes</strong></td><td><strong>no</strong></td><td>fixed centres and midges keep it a true 3×3</td></tr>
+        <tr><td>4×4</td><td>yes</td><td><strong>yes</strong></td><td>no fixed centres, no midges</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">2</div><h2>What real PLL parity looks like: the 4×4</h2></div>
+    <p class="lead">PLL parity is a real problem on even cubes like the 4×4. Two whole trains can swap places.
+      Everything else stays solved. That is because the 4×4 has no fixed centre tiles and no middle riders.</p>
+    <figure class="diagram">
+      {{diagram:06-4x4-pll-parity}}
+      <figcaption>4×4 PLL parity: two paired edges are swapped. One common fix for this opposite-pair case is shown.</figcaption>
+    </figure>
+    <div class="alg">Rw2 U2 Rw2 Uw2 Rw2 Uw2</div>
+    <p class="lead">This recipe swaps the two paired edges on opposite sides. If your two swapped pairs sit next to each other,
+      one extra setup turn lines them up first. The video below covers that aligned case. Remember: none of this applies to a 5×5.</p>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">3</div><h2>Lookalike A: two edges swapped and corners wrong</h2></div>
+    <p class="lead">On a 5×5, the yellow roof may show two edges out of place. Look at the corners.
+      If the corners are out of place too, this is a normal <strong>T perm</strong>.</p>
+    <p class="lead">Hold the cube so the two correct corners sit on the <strong>left</strong> (the "headlights"). Then do:</p>
+    <div class="alg">R U R' U' R' F R2 U' R' U' R U R' F'</div>
+    <figure class="diagram">
+      {{diagram:06-t-perm}}
+      <figcaption>The T perm swaps two corners and two opposite edges at once. That is why both looked wrong.</figcaption>
+    </figure>
+    <p class="lead">The T perm keeps every piece yellow-side up. It only moves pieces around.</p>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">4</div><h2>Lookalike B: two edges swapped and corners fine</h2></div>
+    <p class="lead">What if the corners are all correct and only the edges look swapped? It is not a swap.
+      It is a three-edge cycle. Cubers call it a <strong>U perm</strong>.</p>
+    <p class="lead">Hold the one <strong>solved edge at the back</strong>. Then do:</p>
+    <div class="alg">R U' R U R U R U' R' U' R2</div>
+    <figure class="diagram">
+      {{diagram:06-u-perm}}
+      <figcaption>One edge stays at the back. The other three edges rotate around it, one seat at a time.</figcaption>
+    </figure>
+    <p class="lead">Not solved after one go? Repeat the same recipe with the same grip. The edge at the back stays put.
+      At most two more runs finish it.</p>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">5</div><h2>Corners only? That is not parity either</h2></div>
+    <p class="lead">If the edges are fine and the corners are swapped or twisted, that is also a normal 3×3 case.
+      Go back to your 3×3 cards. Use the corner 3-cycle, then the corner twist.</p>
+    <div class="steps">
+      <div class="step"><span class="icon">🚩</span><h3>One edge flipped</h3><p>Real 5×5 parity. Go to page 5.</p></div>
+      <div class="arrow">➡️</div>
+      <div class="step"><span class="icon">🔁</span><h3>Edges + corners off</h3><p>Normal T perm. Case A above.</p></div>
+      <div class="arrow">➡️</div>
+      <div class="step"><span class="icon">🔄</span><h3>Only edges off</h3><p>Normal U perm. Case B above.</p></div>
+      <div class="arrow">➡️</div>
+      <div class="step"><span class="icon">📐</span><h3>Only corners off</h3><p>3×3 corner steps on page 2.</p></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">6</div><h2>Word Decoder 🔎</h2></div>
+    <p class="lead">When cubers talk about the end of a solve, here is what they really mean:</p>
+    <table class="glossary">
+      <thead><tr><th>Word</th><th>Plain meaning</th></tr></thead>
+      <tbody>
+        <tr><td>PLL</td><td>Permutation of the last layer. Putting the roof pieces in their final seats.</td></tr>
+        <tr><td>PLL parity</td><td>Two whole paired edges swapped on an even cube. Not possible on a 5×5.</td></tr>
+        <tr><td>T perm</td><td>Swaps two corners and two opposite edges.</td></tr>
+        <tr><td>U perm</td><td>Cycles three edges around the fourth. The fourth stays put.</td></tr>
+        <tr><td>Headlights</td><td>Two matching corner stickers on one side. Used to line up a T perm.</td></tr>
+        <tr><td>Dedge</td><td>A paired edge on a 4×4. Two wings joined into one train.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">▶</div><h2>Watch It Click Into Place</h2></div>
+    <p class="lead">This video shows all the normal 3×3 last-layer cases, including the T perm and the U perm.</p>
+    <div class="watch-grid">
+      <div class="watch-item">
+        <details class="player">
+          <summary><span class="play">▶</span> Rubik's Cube: Easy 2-Look PLL Tutorial (Beginner CFOP) <span class="chan">J Perm</span></summary>
+          <div class="vwrap"><iframe src="https://www.youtube-nocookie.com/embed/f_Yor-ydZjs?rel=0&modestbranding=1" title="Rubik's Cube: Easy 2-Look PLL Tutorial (Beginner CFOP) by J Perm" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        </details>
+        <a class="yt-link" href="https://www.youtube.com/watch?v=f_Yor-ydZjs" target="_blank" rel="noopener">Open on YouTube ↗</a>
+        <p class="watch-for"><strong>Watch for:</strong> how he finds the headlights first. The recipe only works from the right hold.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">🛠️</div><h2>Try It: these recipes are loops</h2></div>
+    <p class="lead">Start from a solved 3×3. Run the T perm twice. Then run the U perm three times.
+      Both times the cube returns home.</p>
+    <pre class="lab-box"><span class="c"># T perm: do it twice. two swaps undo each other.</span>
+R U R' U' R' F R2 U' R' U' R U R' F'
+R U R' U' R' F R2 U' R' U' R U R' F'
+
+<span class="c"># U perm: do it three times. three turns undo the cycle.</span>
+R U' R U R U R U' R' U' R2
+R U' R U R U R U' R' U' R2
+R U' R U R U R U' R' U' R2</pre>
+    <ul class="todo">
+      <li>Done when: the cube is solved again after the second T perm.</li>
+      <li>Done when: the cube is solved again after the third U perm.</li>
+      <li>Rollback: both recipes undo themselves in a few runs. Scramble if you lose your place.</li>
+    </ul>
+  </section>
+
+  <div class="takeaway">
+    <h2>The Whole Thing in One Breath 🧭</h2>
+    <p>A 5×5 has no PLL parity. Fixed centre tiles and middle riders keep it acting like a true 3×3 after reduction.
+      Only a 4×4 can swap two whole trains. If a 5×5 shows two edges out of place with corners wrong, it is a T perm.
+      If only the edges look off, it is a three-edge cycle called a U perm. Both are normal 3×3 cases with normal recipes.</p>
+  </div>

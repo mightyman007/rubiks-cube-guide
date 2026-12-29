@@ -1,0 +1,125 @@
+  <section class="card">
+    <div class="section-head"><div class="badge">1</div><h2>Road signs</h2></div>
+    <p class="lead">Read each sign as a turn. Stand in front of that face and look straight at it.</p>
+    <figure class="diagram">
+      {{diagram:01-face-turns}}
+      <figcaption>Every arrow is a clockwise turn. A mark like <code>R'</code> turns the other way.</figcaption>
+    </figure>
+    <table class="alg-table">
+      <thead><tr><th>Sign</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>U D L R F B</code></td><td>Turn that face clockwise 90°.</td></tr>
+        <tr><td><code>'</code></td><td>Reverse the turn: <code>R'</code> goes counter-clockwise.</td></tr>
+        <tr><td><code>2</code></td><td>Half spin: <code>R2</code>, <code>U2</code>.</td></tr>
+        <tr><td><code>Rw</code></td><td>Turn the two rightmost layers together.</td></tr>
+        <tr><td><code>3Rw</code></td><td>Turn the three rightmost layers together.</td></tr>
+        <tr><td><code>2R</code></td><td>Turn only the second layer from the right. Outer face stays still.</td></tr>
+        <tr><td><code>x y z</code></td><td>Turn the whole cube over like <code>R</code>, <code>U</code>, <code>F</code>.</td></tr>
+      </tbody>
+    </table>
+    <figure class="diagram">
+      {{diagram:03-wide-moves}}
+      <figcaption>Which layers move for <code>R</code>, <code>Rw</code>, <code>3Rw</code>, and <code>2R</code>.</figcaption>
+    </figure>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">2</div><h2>3×3 recipes</h2></div>
+    <p class="lead">Seven steps, from the ground floor up to the yellow roof.</p>
+    <table class="alg-table">
+      <thead><tr><th>Step</th><th>Goal and hold</th><th>Recipe</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>White cross on top. Match the side colour to its centre first.</td><td>intuitive</td></tr>
+        <tr><td>2</td><td>First layer corners. White on bottom. Hold corner front-right.</td><td><code>R U R' U'</code> repeat</td></tr>
+        <tr><td>3</td><td>Middle edge goes right.</td><td><code>U R U' R' U' F' U F</code></td></tr>
+        <tr><td>3</td><td>Middle edge goes left.</td><td><code>U' L' U L U F U' F'</code></td></tr>
+        <tr><td>4</td><td>Yellow cross: dot or flat line.</td><td><code>F R U R' U' F'</code></td></tr>
+        <tr><td>4</td><td>Yellow cross: L-shape held top-left.</td><td><code>F U R U' R' F'</code></td></tr>
+        <tr><td>5</td><td>Roof edges: two wrong, next to each other. Put them front and left.</td><td><code>R U R' U R U2 R' U</code></td></tr>
+        <tr><td>5</td><td>Roof edges: two wrong, across from each other. Put them left and right.</td><td><code>R U R' U' R' F R2 U' R' U' R U R' F'</code></td></tr>
+        <tr><td>6</td><td>Corner slots. Hold one correct corner front-right.</td><td><code>U R' F R' B2 R F' R' B2 R2 U'</code></td></tr>
+        <tr><td>7</td><td>Twist corners. Yellow on bottom. Repeat until each corner is solved.</td><td><code>R' D' R D</code></td></tr>
+      </tbody>
+    </table>
+    <figure class="diagram">
+      {{diagram:02-yellow-cross}}
+      <figcaption>The four yellow-cross cases: dot, L-shape, line, cross.</figcaption>
+    </figure>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">3</div><h2>5×5 recipes</h2></div>
+    <p class="lead">Build walls. Couple trains. Then use the 3×3 table above with outer faces only.</p>
+    <table class="alg-table">
+      <thead><tr><th>Job</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr><td>Walls</td><td>Build bars of three tiles. Slide them in with wide moves. Fix broken walls with the reverse move.</td></tr>
+        <tr><td>Trains</td><td>Join wing, midge, wing. Lift finished trains to the top and swap them with messy ones.</td></tr>
+        <tr><td>Edge flip while pairing</td><td><code>R U R' F R' F' R</code></td></tr>
+        <tr><td>5×5 edge parity. Hold flipped edge front-top.</td><td><code>2R2 B2 U2 2L U2 2R' U2 2R U2 F2 2R F2 2L' B2 2R2</code></td></tr>
+        <tr><td>Parity chunks</td><td><code>2R2 B2 U2</code> · <code>2L U2 2R'</code> · <code>U2 2R U2 F2</code> · <code>2R F2 2L'</code> · <code>B2 2R2</code></td></tr>
+        <tr><td>4×4 PLL parity only</td><td><code>Rw2 U2 Rw2 Uw2 Rw2 Uw2</code></td></tr>
+      </tbody>
+    </table>
+    <p class="lead">A 5×5 has no PLL parity. After edge parity is fixed, use the normal 3×3 cases:</p>
+    <table class="alg-table">
+      <thead><tr><th>Roof lookalike</th><th>What it is</th><th>Recipe</th></tr></thead>
+      <tbody>
+        <tr><td>two edges and two corners out of place</td><td>T perm. Headlights on the left.</td><td><code>R U R' U' R' F R2 U' R' U' R U R' F'</code></td></tr>
+        <tr><td>two edges look swapped, corners fine</td><td>U perm. Solved edge at the back.</td><td><code>R U' R U R U R U' R' U' R2</code></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">4</div><h2>Troubleshooting: what went wrong?</h2></div>
+    <p class="lead">Find the symptom. Then try the fix.</p>
+    <h3>3×3</h3>
+    <table class="glossary">
+      <thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead>
+      <tbody>
+        <tr><td>Corner stuck in the bottom layer</td><td>Hold that slot front-right. Do <code>R U R' U'</code> once to pop it up. Solve it again.</td></tr>
+        <tr><td>Edge stuck in the middle layer</td><td>Hold that slot front-right. Do <code>U R U' R' U' F' U F</code> to pop it out.</td></tr>
+        <tr><td>Yellow cross looks stuck</td><td>Check the hold. L-shape at top-left. Line flat across.</td></tr>
+        <tr><td>Roof edges will not line up</td><td>Put the two <em>wrong</em> edges front and left (next to each other) or left and right (across). Not the correct ones.</td></tr>
+        <tr><td>One corner twisted, rest solved</td><td>Not possible by turning. Twist it back by hand, or take the cube apart.</td></tr>
+        <tr><td>One edge flipped, rest solved</td><td>Not possible on a 3×3. Pop the edge out and flip it.</td></tr>
+        <tr><td>Exactly two corners need a swap</td><td>Not a legal state. A piece has been popped out. Rebuild solved.</td></tr>
+      </tbody>
+    </table>
+    <h3>5×5</h3>
+    <table class="glossary">
+      <thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead>
+      <tbody>
+        <tr><td>Walls scramble while pairing trains</td><td>Use wide moves like <code>Rw</code>, then undo them. Do not swap <code>2R</code> for <code>Rw</code>.</td></tr>
+        <tr><td>One edge flipped on the roof</td><td>Edge parity. Hold it front-top. Use the parity recipe above.</td></tr>
+        <tr><td>Walls scramble after the parity recipe</td><td>You turned wide layers. The recipe needs inner slices only: <code>2R</code>, <code>2L</code>.</td></tr>
+        <tr><td>Two roof edges look swapped</td><td>Normal 3×3 case. T perm or U perm. Not parity.</td></tr>
+        <tr><td>One wing looks swapped after pairing</td><td>Wrong wing was paired. Unpair that train with a wide move and redo it.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">5</div><h2>Word Decoder 🔎</h2></div>
+    <p class="lead">A quick reminder of the words used on these cards:</p>
+    <table class="glossary">
+      <thead><tr><th>Word</th><th>Plain meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Algorithm</td><td>A recipe made of turns.</td></tr>
+        <tr><td>Trigger</td><td>A tiny recipe you repeat a lot. Here: <code>R U R' U'</code>.</td></tr>
+        <tr><td>Tredge</td><td>A joined 5×5 edge: wing, midge, wing.</td></tr>
+        <tr><td>Parity</td><td>Legal on a big cube, impossible on a 3×3.</td></tr>
+        <tr><td>OLL parity</td><td>5×5 edge parity: two wings swapped on one edge.</td></tr>
+        <tr><td>PLL parity</td><td>Two whole paired edges swapped. Only on even cubes like a 4×4.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="takeaway">
+    <h2>The Whole Thing in One Breath 📋</h2>
+    <p>On a 3×3, build the white cross, fill the white corners with <code>R U R' U'</code>, slot the middle edges,
+      make the yellow cross, line up its side colours, place the corners, then twist them home. On a 5×5, build six tiled walls
+      and couple twelve trains first. Then use the same 3×3 recipes on the outer faces only. One flipped edge means edge parity:
+      hold it front-top and run the five parity chunks. Everything else is a normal 3×3 case.</p>
+  </div>

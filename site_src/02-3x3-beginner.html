@@ -1,0 +1,225 @@
+  <section class="card">
+    <div class="section-head"><div class="badge">1</div><h2>The Big Idea: Build a tiny house</h2></div>
+    <p class="lead">Solve the cube like you build a house. Start on the ground. Then rise up.
+      Never wreck a floor you already finished.</p>
+    <figure class="diagram">
+      {{diagram:02-two-layers}}
+      <figcaption>Two floors done. Only the yellow roof is left to finish.</figcaption>
+    </figure>
+    <div class="steps">
+      <div class="step"><span class="icon">🤍</span><h3>1 · White cross</h3><p>Four white edges on top.</p></div>
+      <div class="arrow">➡️</div>
+      <div class="step"><span class="icon">⬜</span><h3>2 · White corners</h3><p>Fill the whole ground floor.</p></div>
+      <div class="arrow">➡️</div>
+      <div class="step"><span class="icon">🧱</span><h3>3 · Middle layer</h3><p>Add the second storey.</p></div>
+      <div class="arrow">➡️</div>
+      <div class="step"><span class="icon">🟡</span><h3>4–7 · Yellow roof</h3><p>Cross, line up, place, twist.</p></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">2</div><h2>Steps 1–2: Lay the ground floor</h2></div>
+    <p class="lead">First place four white edges around the white centre. Then drop four white corners into their slots.</p>
+    <figure class="diagram">
+      {{diagram:02-white-cross}}
+      <figcaption>Step 1 goal: a white cross. Each side sticker must match the centre next to it.</figcaption>
+    </figure>
+    <h3>Step 1 — the white cross</h3>
+    <ol>
+      <li>Hold the cube with the <strong>white centre on top</strong>.</li>
+      <li>Find a white edge in the bottom layer. Turn the bottom layer with <code>D</code>.</li>
+      <li>Stop when its other colour matches the centre beside it.</li>
+      <li>Turn that side face 180° to bring the edge up beside the white centre.</li>
+      <li>Is the white edge flipped in the top layer? Turn its side face 180° to drop it down.
+        Move the bottom layer clear. Then insert it again.</li>
+      <li>Repeat for all four white edges. Check the side colours too, not just the white plus.</li>
+    </ol>
+    <figure class="diagram">
+      {{diagram:02-first-layer}}
+      <figcaption>Step 2 goal: a solid white layer. The bottom rows on every side must match too.</figcaption>
+    </figure>
+    <h3>Step 2 — the white corners</h3>
+    <ol>
+      <li>Turn the whole cube so <strong>white is on the bottom</strong>.</li>
+      <li>Find a white corner in the top layer. Turn <code>U</code> until it sits above its own slot.</li>
+      <li>Repeat this trigger until the corner drops in: <span class="alg">R U R' U'</span></li>
+      <li>It takes 1, 3, or 5 rounds. Never stop in the middle of a round.</li>
+      <li>Left-handed version for the front-left slot: <code>L' U' L U</code>.</li>
+    </ol>
+    <figure class="diagram">
+      {{diagram:02-corner-trigger}}
+      <figcaption>The same trigger keeps moving the corner until it slides into its bottom slot.</figcaption>
+    </figure>
+    <div class="callout">
+      <p><strong>If it sticks:</strong> a white corner may be stuck in the bottom layer, in the wrong slot.
+        Hold that slot at front-right. Do <code>R U R' U'</code> once to pop the corner up. Then solve it again.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">3</div><h2>Step 3: Add the second storey</h2></div>
+    <p class="lead">Look in the top layer for an edge with <strong>no yellow</strong>.
+      Turn <code>U</code> until its front colour matches the front centre. Now read its other colour.</p>
+    <table class="alg-table">
+      <thead><tr><th>Other colour matches</th><th>Do this recipe</th></tr></thead>
+      <tbody>
+        <tr><td>the right centre</td><td><code>U R U' R' U' F' U F</code></td></tr>
+        <tr><td>the left centre</td><td><code>U' L' U L U F U' F'</code></td></tr>
+      </tbody>
+    </table>
+    <figure class="diagram">
+      {{diagram:02-middle-insert}}
+      <figcaption>A waiting edge in the top layer slides into the middle layer. The lower floor snaps back together.</figcaption>
+    </figure>
+    <div class="callout">
+      <p><strong>Edge stuck in the middle?</strong> Hold that slot at front-right. Do <code>U R U' R' U' F' U F</code>.
+        It pops the stuck edge back up to the top. Nothing else is lost.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">4</div><h2>Step 4: Make the yellow cross</h2></div>
+    <p class="lead">Turn the cube so <strong>yellow is on top</strong>. Look only at the four yellow edges.
+      Ignore corners for now. Match what you see below.</p>
+    <figure class="diagram">
+      {{diagram:02-yellow-cross}}
+      <figcaption>Dot, L-shape, line, then cross. Hold the L at top-left. Hold the line flat across.</figcaption>
+    </figure>
+    <table class="alg-table">
+      <thead><tr><th>What you see</th><th>How to hold it</th><th>Recipe</th></tr></thead>
+      <tbody>
+        <tr><td>Dot (no yellow edges)</td><td>any way</td><td><code>F R U R' U' F'</code> creates an L</td></tr>
+        <tr><td>L-shape</td><td>yellow edges at top and left</td><td><code>F U R U' R' F'</code></td></tr>
+        <tr><td>Line</td><td>flat left to right</td><td><code>F R U R' U' F'</code></td></tr>
+        <tr><td>Cross</td><td>done</td><td>go to step 5</td></tr>
+      </tbody>
+    </table>
+    <div class="callout red">
+      <p><strong>Stop and check:</strong> count the yellow edge stickers on top. You should see 0, 2, or 4.
+        If you count 1 or 3, a piece was twisted by hand. The cube needs to be taken apart and rebuilt.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">5</div><h2>Steps 5–6: Line up the roof edges, then place the corners</h2></div>
+    <p class="lead">The yellow cross is up. Now twist <code>U</code> until two cross edges match the side centres.
+      Look at the two that do <em>not</em> match.</p>
+    <table class="alg-table">
+      <thead><tr><th>Two wrong edges are…</th><th>Regrip so they sit at…</th><th>Recipe</th></tr></thead>
+      <tbody>
+        <tr><td>next to each other (adjacent)</td><td>front and left</td><td><code>R U R' U R U2 R' U</code></td></tr>
+        <tr><td>across from each other (opposite)</td><td>left and right</td><td><code>R U R' U' R' F R2 U' R' U' R U R' F'</code></td></tr>
+      </tbody>
+    </table>
+    <figure class="diagram">
+      {{diagram:02-cross-aligned}}
+      <figcaption>The opposite case: swap the left and right edges with the T perm. All four side colours line up.</figcaption>
+    </figure>
+    <p class="lead">Corners may now be shuffled, or even twisted. Do not worry. Steps 6 and 7 fix them.</p>
+    <h3>Step 6 — put the corners in the right slots</h3>
+    <p>A corner is in the right <strong>position</strong> if its three colours belong to the three centres around its slot.
+      It does not matter yet if the corner is twisted.</p>
+    <ol>
+      <li>Find one correct corner. Hold it at <strong>front-right</strong>. If none is correct, hold any corner there.</li>
+      <li>Do the corner 3-cycle: <span class="alg">U R' F R' B2 R F' R' B2 R2 U'</span></li>
+      <li>Do it again if the three loose corners went the wrong way round. The front-right corner stays put.</li>
+    </ol>
+    <figure class="diagram">
+      {{diagram:02-corners-placed}}
+      <figcaption>The corner 3-cycle rotates three corners. One corner stays where it is.</figcaption>
+    </figure>
+    <div class="callout red">
+      <p><strong>Cannot happen:</strong> exactly two corners in place and two that need a swap.
+        That is not a legal cube state. A piece has been popped out. Rebuild the cube solved.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">6</div><h2>Step 7: Twist the last corners</h2></div>
+    <p class="lead">Almost done. Turn the whole cube over so <strong>yellow is on the bottom</strong>.
+      Keep the unsolved corners in the bottom layer.</p>
+    <ol>
+      <li>Hold one unsolved corner at <strong>front-right</strong>.</li>
+      <li>Repeat <span class="alg">R' D' R D</span> until that corner is solved. Yellow should face down.</li>
+      <li>It takes 2 or 4 rounds. Always finish the full four moves.</li>
+      <li>Do <strong>not</strong> turn the whole cube. Turn only the bottom layer with <code>D</code>.</li>
+      <li>Bring the next unsolved corner to front-right. Repeat.</li>
+      <li>When all four are done, line the bottom layer up. The cube is solved.</li>
+    </ol>
+    <figure class="diagram">
+      {{diagram:01-cube-net}}
+      <figcaption>Finished: six solid faces. Every piece is home in its own district.</figcaption>
+    </figure>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">7</div><h2>Word Decoder 🔎</h2></div>
+    <p class="lead">When cubers talk about this method, here is what they really mean:</p>
+    <table class="glossary">
+      <thead><tr><th>Word</th><th>Plain meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Layer-by-layer</td><td>Solve one floor at a time, from the bottom up.</td></tr>
+        <tr><td>Cross</td><td>The four edge pieces around a centre, making a plus sign.</td></tr>
+        <tr><td>Trigger</td><td>A short repeatable recipe. Here: <code>R U R' U'</code>.</td></tr>
+        <tr><td>T perm</td><td>A recipe that swaps two corners and two opposite edges.</td></tr>
+        <tr><td>Corner 3-cycle</td><td>A recipe that rotates three corners around the fourth.</td></tr>
+        <tr><td>Regrip</td><td>Turning the whole cube in your hands to get an easier hold.</td></tr>
+        <tr><td>PLL</td><td>Last-layer permutations. The grown-up name for steps 5 and 6.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">▶</div><h2>Watch It Click Into Place</h2></div>
+    <p class="lead">These two videos follow the same seven steps. Each link jumps to a timestamp.</p>
+    <div class="watch-grid">
+      <div class="watch-item">
+        <details class="player">
+          <summary><span class="play">▶</span> Learn How to Solve a Rubik's Cube in 10 Minutes (Beginner Tutorial) <span class="chan">J Perm</span></summary>
+          <div class="vwrap"><iframe src="https://www.youtube-nocookie.com/embed/7Ron6MN45LY?rel=0&modestbranding=1" title="Learn How to Solve a Rubik's Cube in 10 Minutes (Beginner Tutorial) by J Perm" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        </details>
+        <a class="yt-link" href="https://www.youtube.com/watch?v=7Ron6MN45LY" target="_blank" rel="noopener">Open on YouTube ↗</a>
+        <p class="watch-for"><strong>Watch for:</strong> each step matching the cards above. The four-move trigger does most of the work.</p>
+        <ul class="watch-list">
+          <li><a href="https://www.youtube.com/watch?v=7Ron6MN45LY&amp;t=20s">0:20</a> white cross</li>
+          <li><a href="https://www.youtube.com/watch?v=7Ron6MN45LY&amp;t=104s">1:44</a> first layer corners</li>
+          <li><a href="https://www.youtube.com/watch?v=7Ron6MN45LY&amp;t=240s">4:00</a> middle layer</li>
+          <li><a href="https://www.youtube.com/watch?v=7Ron6MN45LY&amp;t=345s">5:45</a> yellow cross</li>
+          <li><a href="https://www.youtube.com/watch?v=7Ron6MN45LY&amp;t=388s">6:28</a> line up the cross</li>
+          <li><a href="https://www.youtube.com/watch?v=7Ron6MN45LY&amp;t=438s">7:18</a> place the corners</li>
+          <li><a href="https://www.youtube.com/watch?v=7Ron6MN45LY&amp;t=501s">8:21</a> twist the corners</li>
+        </ul>
+      </div>
+      <div class="watch-item">
+        <details class="player">
+          <summary><span class="play">▶</span> Beginner Method Rubik's Cube Example Solve <span class="chan">J Perm</span></summary>
+          <div class="vwrap"><iframe src="https://www.youtube-nocookie.com/embed/DepFQpJ5KqU?rel=0&modestbranding=1" title="Beginner Method Rubik's Cube Example Solve by J Perm" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        </details>
+        <a class="yt-link" href="https://www.youtube.com/watch?v=DepFQpJ5KqU" target="_blank" rel="noopener">Open on YouTube ↗</a>
+        <p class="watch-for"><strong>Watch for:</strong> how he picks the next corner and turns only <code>U</code> to line it up.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">🛠️</div><h2>Try It: build the white cross</h2></div>
+    <p class="lead">Take any scrambled 3×3. Use no recipes yet. Just place the four white edges.</p>
+    <pre class="lab-box"><span class="c"># 1. Put the white centre on top.</span>
+<span class="c"># 2. Find a white edge in the bottom layer.</span>
+<span class="c"># 3. Turn D until its other colour matches a side centre.</span>
+<span class="c"># 4. Turn that side face twice (180 degrees).</span>
+<span class="c"># 5. Repeat for all four white edges.</span></pre>
+    <ul class="todo">
+      <li>Done when: the top shows a white plus sign.</li>
+      <li>Done when: all four side stickers of the plus match the centres beside them.</li>
+      <li>Rollback: just scramble the cube and start again. Nothing can break.</li>
+    </ul>
+  </section>
+
+  <div class="takeaway">
+    <h2>The Whole Thing in One Breath 🏠</h2>
+    <p>Build a white cross on top, then flip the cube to fill the white corners with <code>R U R' U'</code>.
+      Slide the middle-layer edges in with two short recipes. On the yellow roof, make the cross with
+      <code>F R U R' U' F'</code> and <code>F U R U' R' F'</code>. Swap the two wrong roof edges with one of two
+      recipes. Rotate three corners into place. Then twist each corner with <code>R' D' R D</code>. Solved.</p>
+  </div>

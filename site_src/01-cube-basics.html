@@ -1,0 +1,120 @@
+  <section class="card">
+    <div class="section-head"><div class="badge">1</div><h2>The Big Idea: A town with six districts</h2></div>
+    <p class="lead">Picture the cube as a tiny town. It has six districts, one per colour. Each district keeps its own flag.
+      The whole puzzle is about walking pieces back to the district they belong to.</p>
+    <figure class="diagram">
+      {{diagram:01-cube-net}}
+      <figcaption>Six districts, one colour each. White is on top. Green faces you. Yellow hides underneath.</figcaption>
+    </figure>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">2</div><h2>Three kinds of neighbours</h2></div>
+    <p class="lead">Every little block is a piece. A piece can have one, two, or three colours. That tells you what it is.</p>
+    <figure class="diagram">
+      {{diagram:01-pieces}}
+      <figcaption>The centre is the flag. The edge is a bridge between two districts. The corner is a crossroads of three.</figcaption>
+    </figure>
+    <table class="glossary">
+      <thead><tr><th>Piece</th><th>How to spot it</th></tr></thead>
+      <tbody>
+        <tr><td>Centre</td><td>1 sticker. There is one per face. On a 3×3 it never leaves its home.</td></tr>
+        <tr><td>Edge</td><td>2 stickers, 2 colours. There are 12 edges.</td></tr>
+        <tr><td>Corner</td><td>3 stickers, 3 colours. There are 8 corners.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout blue">
+      <p><strong>Key rule:</strong> the centre flag decides the colour of its face. A solved face is not just one colour.
+        Its edge and corner colours must match the flags beside them too.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">3</div><h2>Clockwise means "as you look at it"</h2></div>
+    <p class="lead">Stand in front of a face. Turn it clockwise, like a clock on that wall. That is one turn.
+      Do it backwards and we call it "prime".</p>
+    <figure class="diagram">
+      {{diagram:01-face-turns}}
+      <figcaption>Each arrow shows a clockwise turn seen straight at that face. The bottom and left faces flip your point of view.</figcaption>
+    </figure>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">4</div><h2>Road signs: how to read notation</h2></div>
+    <p class="lead">Moves are written as short letters. This is not code you need to learn by heart.
+      Read it like a recipe. Do one move, then the next.</p>
+    <table class="alg-table">
+      <thead><tr><th>Sign</th><th>What you do</th></tr></thead>
+      <tbody>
+        <tr><td><code>U</code> <code>D</code> <code>L</code> <code>R</code> <code>F</code> <code>B</code></td><td>Turn that face clockwise 90°. Up, Down, Left, Right, Front, Back.</td></tr>
+        <tr><td><code>R'</code></td><td>Turn it the other way. The little mark means "reverse".</td></tr>
+        <tr><td><code>R2</code></td><td>Turn it 180°. Half a spin.</td></tr>
+        <tr><td><code>Rw</code></td><td>Turn the two right layers together. Called a wide move.</td></tr>
+        <tr><td><code>3Rw</code></td><td>Turn the three right layers together. Used on the 5×5.</td></tr>
+        <tr><td><code>2R</code></td><td>Turn only the second layer from the right. The outer face stays still.</td></tr>
+        <tr><td><code>x</code> <code>y</code> <code>z</code></td><td>Turn the whole cube over in your hands. This is a regrip.</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Read moves from left to right. Here is one full recipe:</p>
+    <div class="alg">R U R' U'</div>
+    <p>Right face clockwise. Top face clockwise. Right face back. Top face back. That is the whole recipe.</p>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">5</div><h2>Word Decoder 🔎</h2></div>
+    <p class="lead">When cubers shout these words, here is the plain meaning:</p>
+    <table class="glossary">
+      <thead><tr><th>Word</th><th>Plain meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Face</td><td>One flat side of the cube.</td></tr>
+        <tr><td>Centre</td><td>The middle piece on a face. The colour flag.</td></tr>
+        <tr><td>Edge</td><td>A two-colour piece between two faces.</td></tr>
+        <tr><td>Corner</td><td>A three-colour piece where three faces meet.</td></tr>
+        <tr><td>Clockwise</td><td>Like clock hands when you look straight at that face.</td></tr>
+        <tr><td>Prime</td><td>The reverse turn. Written with a mark like <code>R'</code>.</td></tr>
+        <tr><td>Algorithm</td><td>A fixed list of turns that does one job.</td></tr>
+        <tr><td>Wide move</td><td>Two layers turn together, like <code>Rw</code>.</td></tr>
+        <tr><td>Slice move</td><td>Only an inner layer turns, like <code>2R</code>.</td></tr>
+        <tr><td>Regrip</td><td>Turning the whole cube in your hands to get a better grip.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">▶</div><h2>Watch It Click Into Place</h2></div>
+    <p class="lead">Watch how a cuber holds the cube. The turns come from the fingers, not the wrist.</p>
+    <div class="watch-grid">
+      <div class="watch-item">
+        <details class="player">
+          <summary><span class="play">▶</span> Learn How to Solve a Rubik's Cube in 10 Minutes (Beginner Tutorial) <span class="chan">J Perm</span></summary>
+          <div class="vwrap"><iframe src="https://www.youtube-nocookie.com/embed/7Ron6MN45LY?rel=0&modestbranding=1" title="Learn How to Solve a Rubik's Cube in 10 Minutes (Beginner Tutorial) by J Perm" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        </details>
+        <a class="yt-link" href="https://www.youtube.com/watch?v=7Ron6MN45LY&amp;t=20s" target="_blank" rel="noopener">Open on YouTube at the white cross ↗</a>
+        <p class="watch-for"><strong>Watch for:</strong> how he holds the cube still and turns only one face at a time.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">🛠️</div><h2>Try It: read a recipe out loud</h2></div>
+    <p class="lead">Hold any scrambled cube. Say each move out loud, then do it slowly.</p>
+    <pre class="lab-box"><span class="c"># say "right, up, right-prime, up-prime" as you turn</span>
+R  U  R'  U'
+
+<span class="c"># then try half spins</span>
+R2  U2
+
+<span class="c"># then reverse one face</span>
+F'</pre>
+    <ul class="todo">
+      <li>Done when: you can read the line <code>R U R' U'</code> without looking up the signs.</li>
+      <li>Done when: you can say which way <code>F'</code> turns without guessing.</li>
+    </ul>
+  </section>
+
+  <div class="takeaway">
+    <h2>The Whole Thing in One Breath 🧱</h2>
+    <p>A cube is a town of six colour districts. Centres are flags that never move. Edges are bridges with two colours.
+      Corners are crossroads with three. A letter like <code>R</code> turns the right district clockwise as you look at it.
+      A mark like <code>R'</code> turns it back. That is all the notation you need to start solving.</p>
+  </div>

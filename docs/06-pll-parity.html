@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLL Parity — Rubik's Cube, Explained with Pictures</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --indigo: #818cf8; --indigo-dark: #c7d2fe; --amber: #fbbf24;
+    --pink: #f472b6; --green: #4ade80; --purple: #a78bfa;
+    --ink: #e2e8f0; --muted: #94a3b8; --card: #111c2e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--ink); line-height: 1.6;
+    font-family: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+    background:
+      radial-gradient(circle at 10% 10%, #fde68a12 0, transparent 35%),
+      radial-gradient(circle at 90% 20%, #a5f3fc12 0, transparent 35%),
+      #0b1220;
+  }
+  .page { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+  header.hero { text-align: center; padding: 28px 16px 36px; }
+  .hero h1 {
+    font-family: 'Fredoka', 'Nunito', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.4rem); margin: 0 0 8px; color: var(--indigo-dark);
+    letter-spacing: -0.5px;
+  }
+  .hero h1 .emoji { display: inline-block; animation: wiggle 2.4s ease-in-out infinite; }
+  @keyframes wiggle { 0%,100% { transform: rotate(-6deg) scale(1); } 50% { transform: rotate(8deg) scale(1.12); } }
+  .hero p.sub { font-size: clamp(1.05rem, 2.2vw, 1.3rem); color: var(--muted); margin: 0 auto; max-width: 640px; }
+  section.card {
+    background: var(--card); border-radius: 28px; padding: 28px clamp(18px, 4vw, 40px) 34px;
+    margin: 28px 0; border: 3px solid #1e293b;
+    box-shadow: 0 10px 30px #1e293b14, 0 2px 0 #1e293b0a;
+  }
+  .section-head { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+  .badge {
+    flex: 0 0 auto; width: 46px; height: 46px; border-radius: 50%;
+    display: grid; place-items: center; font-family: 'Fredoka', sans-serif;
+    font-size: 1.4rem; color: #fff; background: #4f46e5; box-shadow: 0 4px 0 #312e81;
+  }
+  section.card h2 { font-family: 'Fredoka', 'Nunito', sans-serif; font-size: clamp(1.45rem, 3vw, 2rem); margin: 0; color: var(--indigo-dark); }
+  section.card h3 { font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 1.18rem; color: var(--indigo-dark); margin: 22px 0 6px; }
+  section.card p.lead { font-size: 1.12rem; color: var(--muted); margin: 8px 0 20px; }
+  section.card p { margin: 10px 0; }
+  section.card ul, section.card ol { margin: 8px 0 8px 1.25em; padding: 0; }
+  section.card li { margin: 6px 0; }
+  section.card a { color: var(--indigo); font-weight: 800; }
+  .diagram { margin: 0; }
+  .diagram svg { width: 100%; height: auto; display: block; border-radius: 20px; }
+  figcaption { text-align: center; font-size: .98rem; color: var(--muted); margin-top: 12px; font-style: italic; }
+
+  /* step cards */
+  .steps { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; justify-content: center; }
+  .step { flex: 1 1 190px; max-width: 220px; background: #16233a; border-radius: 20px; padding: 18px 14px; text-align: center; border: 3px solid #263449; }
+  .step:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 10px 18px #00000066; transition: .15s ease; }
+  .step .icon { font-size: 2.4rem; line-height: 1.1; display: block; margin-bottom: 6px; }
+  .step h3 { font-family: 'Fredoka', sans-serif; margin: 0 0 4px; font-size: 1.08rem; color: var(--indigo-dark); }
+  .step p { margin: 0; font-size: .95rem; color: var(--muted); }
+  .arrow { align-self: center; font-size: 1.6rem; color: #94a3b8; }
+  @media (max-width: 640px) { .arrow { display: none; } }
+
+  /* glossary */
+  .glossary { width: 100%; border-collapse: separate; border-spacing: 0 8px; font-size: 1rem; }
+  .glossary th { text-align: left; font-family: 'Fredoka', sans-serif; color: var(--indigo-dark); padding: 0 12px 4px; }
+  .glossary td { background: #16233a; padding: 12px 14px; }
+  .glossary tr td:first-child { border-radius: 14px 0 0 14px; font-weight: 800; }
+  .glossary tr td:last-child { border-radius: 0 14px 14px 0; color: var(--muted); }
+  .glossary td code { white-space: nowrap; }
+
+  /* closing box */
+  .takeaway { margin-top: 34px; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff; border-radius: 28px; padding: 28px 30px; text-align: center; box-shadow: 0 12px 30px #4f46e533; }
+  .takeaway h2 { font-family: 'Fredoka', sans-serif; margin: 0 0 8px; font-size: 1.7rem; }
+  .takeaway p { margin: 0 auto; max-width: 680px; font-size: 1.08rem; opacity: .95; }
+
+  /* top navigation between pages */
+  .topnav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 18px; }
+  .topnav a {
+    text-decoration: none; font-weight: 800; font-size: .9rem; color: var(--indigo-dark);
+    background: #111c2ee6; border: 2px solid #3730a3; border-radius: 999px; padding: 6px 14px;
+  }
+  .topnav a:hover { background: #1e1b4b; }
+  .topnav a[aria-current="page"] { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+
+  /* Watch: click-to-load YouTube (no JS, works offline until opened) */
+  .watch-grid { display: grid; gap: 16px; }
+  .watch-item { background: #16233a; border: 3px solid #263449; border-radius: 20px; padding: 14px 16px; }
+  details.player summary {
+    cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    font-family: 'Fredoka', sans-serif; color: var(--indigo-dark); font-size: 1.02rem;
+  }
+  details.player summary::-webkit-details-marker { display: none; }
+  details.player .play { background: #ef4444; color: #fff; border-radius: 999px; padding: 2px 10px; font-size: .85rem; }
+  details.player .chan { color: var(--muted); font-family: 'Nunito', sans-serif; font-weight: 700; font-size: .88rem; margin-left: auto; }
+  .vwrap { position: relative; padding-top: 56.25%; margin-top: 12px; border-radius: 14px; overflow: hidden; background: #0f172a; }
+  .vwrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .yt-link { display: inline-block; margin-top: 8px; font-weight: 800; color: var(--indigo); font-size: .92rem; text-decoration: none; }
+  .watch-for { margin: 6px 0 0; font-size: .95rem; color: var(--muted); }
+
+  /* algorithms and code */
+  code {
+    background: #0f172a; border: 1px solid #263449; border-radius: 6px; padding: 1px 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .9em; color: var(--amber); white-space: nowrap;
+  }
+  .alg {
+    display: block; background: #0f172a; border: 2px solid #263449; border-radius: 14px;
+    padding: 12px 16px; margin: 12px 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 1.02rem; color: var(--amber); overflow-x: auto; line-height: 1.7;
+  }
+  .alg-table { width: 100%; border-collapse: separate; border-spacing: 0 8px; font-size: .98rem; }
+  .alg-table th { text-align: left; font-family: 'Fredoka', sans-serif; color: var(--indigo-dark); padding: 0 12px 4px; }
+  .alg-table td { background: #16233a; padding: 10px 12px; vertical-align: top; }
+  .alg-table tr td:first-child { border-radius: 14px 0 0 14px; font-weight: 800; }
+  .alg-table tr td:last-child { border-radius: 0 14px 14px 0; }
+  .alg-table td code { white-space: normal; }
+
+  /* Try It */
+  .lab-box {
+    background: #0f172a; color: #e2e8f0; border-radius: 18px; padding: 16px 18px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .92rem; overflow-x: auto; line-height: 1.7; margin: 12px 0 0; white-space: pre-wrap;
+  }
+  .lab-box .c { color: #94a3b8; }
+  .todo { list-style: none; padding: 0; margin: 14px 0 0; }
+  .todo li { padding: 6px 0 6px 30px; position: relative; }
+  .todo li::before { content: "☐"; position: absolute; left: 4px; font-size: 1.15rem; color: var(--indigo); }
+  .callout { background: #2a1f0a; border: 3px solid #78350f; border-radius: 18px; padding: 14px 18px; margin: 16px 0 0; }
+  .callout.green { background: #0d2818; border-color: #166534; }
+  .callout.red { background: #2a1215; border-color: #7f1d1d; }
+  .callout.blue { background: #16324a; border-color: #38bdf8; }
+  .callout p:first-child { margin-top: 0; }
+  .callout p:last-child { margin-bottom: 0; }
+  .pillrow { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 16px; }
+  .pillrow a, .pillrow .pill {
+    background: #1e1b4b; border: 2px solid #3730a3; color: var(--indigo-dark);
+    border-radius: 999px; padding: 8px 16px; font-weight: 800; text-decoration: none; font-size: .93rem;
+  }
+  .nextprev { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+  .nextprev a {
+    text-decoration: none; font-weight: 800; color: var(--indigo-dark); background: #16233a;
+    border: 2px solid #3730a3; border-radius: 16px; padding: 10px 16px;
+  }
+  .nextprev a:hover { background: #1e1b4b; }
+  .credit { text-align: center; color: var(--muted); font-size: .92rem; margin-top: 26px; }
+  .credit a { color: var(--indigo); font-weight: 800; }
+  .watch-list { margin: 10px 0 0; padding-left: 1.2em; }
+  .watch-list a { color: var(--indigo); font-weight: 800; }
+  @media (max-width: 640px) {
+    .glossary th, .alg-table th { display: none; }
+    .glossary td, .alg-table td { display: block; border-radius: 0 !important; }
+    .glossary tr, .alg-table tr { display: block; margin-bottom: 10px; }
+    .glossary td:first-child, .alg-table td:first-child { border-radius: 14px 14px 0 0 !important; }
+    .glossary td:last-child, .alg-table td:last-child { border-radius: 0 0 14px 14px !important; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <nav class="topnav" aria-label="Site"><a href="../index.html">Hub</a><a href="../docs/01-cube-basics.html">1 · Basics</a><a href="../docs/02-3x3-beginner.html">2 · 3×3</a><a href="../docs/03-5x5-reduction.html">3 · 5×5</a><a href="../docs/04-parity-explained.html">4 · Parity</a><a href="../docs/05-oll-parity.html">5 · OLL parity</a><a href="../docs/06-pll-parity.html" aria-current="page">6 · PLL parity</a><a href="../docs/07-cheatsheet.html">7 · Cheat sheet</a></nav>
+
+  <header class="hero">
+    <h1><span class="emoji">🧭</span> PLL Parity, and Why the 5×5 Has None</h1>
+    <p class="sub">Four-wheeled cubes can swap whole benches. The 5×5 cannot. Here is how to tell, and what to do instead.</p>
+  </header>
+
+<section class="card">
+    <div class="section-head"><div class="badge">1</div><h2>The Big Idea: The 5×5 has no PLL parity</h2></div>
+    <p class="lead">Here is the short answer. A 5×5 has no PLL parity. Zero. None.
+      Once edge parity is fixed, every case on the yellow roof is a normal 3×3 case.</p>
+    <p class="lead">Why? Think back to the benches. A 5×5 keeps two anchors from the 3×3:</p>
+    <ul>
+      <li><strong>Fixed centre tiles.</strong> The middle tile of each wall never moves. Face colours stay anchored.</li>
+      <li><strong>A middle rider on every bench.</strong> The midge behaves exactly like a 3×3 edge.</li>
+    </ul>
+    <p class="lead">So the corners, the midges, and the fixed tiles still follow 3×3 rules. You can never swap just two of them.
+      The only extra freedom lives in the wings. That is edge parity, which you already fixed.</p>
+    <table class="glossary">
+      <thead><tr><th>Cube</th><th>Edge parity</th><th>PLL parity</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>3×3</td><td>no</td><td>no</td><td>one rider per bench, fixed centres</td></tr>
+        <tr><td>5×5</td><td><strong>yes</strong></td><td><strong>no</strong></td><td>fixed centres and midges keep it a true 3×3</td></tr>
+        <tr><td>4×4</td><td>yes</td><td><strong>yes</strong></td><td>no fixed centres, no midges</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">2</div><h2>What real PLL parity looks like: the 4×4</h2></div>
+    <p class="lead">PLL parity is a real problem on even cubes like the 4×4. Two whole trains can swap places.
+      Everything else stays solved. That is because the 4×4 has no fixed centre tiles and no middle riders.</p>
+    <figure class="diagram">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 462.96 310" width="462.96" height="310" role="img" aria-label="PLL parity is a 4×4 (even cube) problem"><rect width="100%" height="100%" fill="#0f172a"/><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#e2e8f0"/></marker></defs><text x="231.48" y="32" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#e2e8f0">PLL parity is a 4×4 (even cube) problem</text><g transform="translate(58.53,58)"><g><polygon points="72.95,9.03 87.4,17.38 72.95,25.72 58.5,17.38" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="89.19,18.41 103.64,26.75 89.19,35.09 74.74,26.75" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="105.43,27.78 119.88,36.12 105.43,44.47 90.98,36.12" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="121.67,37.16 136.12,45.5 121.67,53.84 107.21,45.5" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="56.71,18.41 71.17,26.75 56.71,35.09 42.26,26.75" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="72.95,27.78 87.4,36.12 72.95,44.47 58.5,36.12" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="89.19,37.16 103.64,45.5 89.19,53.84 74.74,45.5" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="105.43,46.53 119.88,54.88 105.43,63.22 90.98,54.88" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="40.48,27.78 54.93,36.12 40.48,44.47 26.02,36.12" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="56.71,37.16 71.17,45.5 56.71,53.84 42.26,45.5" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="72.95,46.53 87.4,54.88 72.95,63.22 58.5,54.88" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="89.19,55.91 103.64,64.25 89.19,72.59 74.74,64.25" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="24.24,37.16 38.69,45.5 24.24,53.84 9.79,45.5" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="40.48,46.53 54.93,54.88 40.48,63.22 26.02,54.88" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="56.71,55.91 71.17,64.25 56.71,72.59 42.26,64.25" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="72.95,65.28 87.4,73.62 72.95,81.97 58.5,73.62" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="8.89,47.05 23.34,55.39 23.34,72.08 8.89,63.73" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="25.13,56.42 39.58,64.77 39.58,81.45 25.13,73.11" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="41.37,65.8 55.82,74.14 55.82,90.83 41.37,82.48" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="57.61,75.17 72.06,83.52 72.06,100.2 57.61,91.86" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="8.89,65.8 23.34,74.14 23.34,90.83 8.89,82.48" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="25.13,75.17 39.58,83.52 39.58,100.2 25.13,91.86" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="41.37,84.55 55.82,92.89 55.82,109.58 41.37,101.23" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="57.61,93.92 72.06,102.27 72.06,118.95 57.61,110.61" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="8.89,84.55 23.34,92.89 23.34,109.58 8.89,101.23" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="25.13,93.92 39.58,102.27 39.58,118.95 25.13,110.61" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="41.37,103.3 55.82,111.64 55.82,128.33 41.37,119.98" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="57.61,112.67 72.06,121.02 72.06,137.7 57.61,129.36" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="8.89,103.3 23.34,111.64 23.34,128.33 8.89,119.98" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="25.13,112.67 39.58,121.02 39.58,137.7 25.13,129.36" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="41.37,122.05 55.82,130.39 55.82,147.08 41.37,138.73" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="57.61,131.42 72.06,139.77 72.06,156.45 57.61,148.11" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="73.84,83.52 88.3,75.17 88.3,91.86 73.84,100.2" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="90.08,74.14 104.53,65.8 104.53,82.48 90.08,90.83" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="106.32,64.77 120.77,56.42 120.77,73.11 106.32,81.45" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="122.56,55.39 137.01,47.05 137.01,63.73 122.56,72.08" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="73.84,102.27 88.3,93.92 88.3,110.61 73.84,118.95" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="90.08,92.89 104.53,84.55 104.53,101.23 90.08,109.58" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="106.32,83.52 120.77,75.17 120.77,91.86 106.32,100.2" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="122.56,74.14 137.01,65.8 137.01,82.48 122.56,90.83" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="73.84,121.02 88.3,112.67 88.3,129.36 73.84,137.7" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="90.08,111.64 104.53,103.3 104.53,119.98 90.08,128.33" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="106.32,102.27 120.77,93.92 120.77,110.61 106.32,118.95" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="122.56,92.89 137.01,84.55 137.01,101.23 122.56,109.58" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="73.84,139.77 88.3,131.42 88.3,148.11 73.84,156.45" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="90.08,130.39 104.53,122.05 104.53,138.73 90.08,147.08" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="106.32,121.02 120.77,112.67 120.77,129.36 106.32,137.7" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="122.56,111.64 137.01,103.3 137.01,119.98 122.56,128.33" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><path d="M 72.95 8 L 137.9 45.5 L 72.95 83 L 8 45.5 Z" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><path d="M 8 45.5 L 72.95 83 L 72.95 158 L 8 120.5 Z" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><path d="M 72.95 83 L 137.9 45.5 L 137.9 120.5 L 72.95 158 Z" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><text x="72.95" y="186" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e2e8f0">4×4 PLL parity</text><text x="72.95" y="205" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#94a3b8">two edge pairs swapped</text></g></g><line x1="220.48" y1="141" x2="242.48" y2="141" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ah)"/><g transform="translate(258.53,58)"><g><polygon points="72.95,9.03 87.4,17.38 72.95,25.72 58.5,17.38" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="89.19,18.41 103.64,26.75 89.19,35.09 74.74,26.75" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="105.43,27.78 119.88,36.12 105.43,44.47 90.98,36.12" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="121.67,37.16 136.12,45.5 121.67,53.84 107.21,45.5" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="56.71,18.41 71.17,26.75 56.71,35.09 42.26,26.75" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="72.95,27.78 87.4,36.12 72.95,44.47 58.5,36.12" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="89.19,37.16 103.64,45.5 89.19,53.84 74.74,45.5" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="105.43,46.53 119.88,54.88 105.43,63.22 90.98,54.88" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="40.48,27.78 54.93,36.12 40.48,44.47 26.02,36.12" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="56.71,37.16 71.17,45.5 56.71,53.84 42.26,45.5" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="72.95,46.53 87.4,54.88 72.95,63.22 58.5,54.88" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="89.19,55.91 103.64,64.25 89.19,72.59 74.74,64.25" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="24.24,37.16 38.69,45.5 24.24,53.84 9.79,45.5" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="40.48,46.53 54.93,54.88 40.48,63.22 26.02,54.88" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="56.71,55.91 71.17,64.25 56.71,72.59 42.26,64.25" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="72.95,65.28 87.4,73.62 72.95,81.97 58.5,73.62" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="8.89,47.05 23.34,55.39 23.34,72.08 8.89,63.73" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="25.13,56.42 39.58,64.77 39.58,81.45 25.13,73.11" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="41.37,65.8 55.82,74.14 55.82,90.83 41.37,82.48" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="57.61,75.17 72.06,83.52 72.06,100.2 57.61,91.86" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="8.89,65.8 23.34,74.14 23.34,90.83 8.89,82.48" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="25.13,75.17 39.58,83.52 39.58,100.2 25.13,91.86" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="41.37,84.55 55.82,92.89 55.82,109.58 41.37,101.23" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="57.61,93.92 72.06,102.27 72.06,118.95 57.61,110.61" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="8.89,84.55 23.34,92.89 23.34,109.58 8.89,101.23" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="25.13,93.92 39.58,102.27 39.58,118.95 25.13,110.61" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="41.37,103.3 55.82,111.64 55.82,128.33 41.37,119.98" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="57.61,112.67 72.06,121.02 72.06,137.7 57.61,129.36" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="8.89,103.3 23.34,111.64 23.34,128.33 8.89,119.98" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="25.13,112.67 39.58,121.02 39.58,137.7 25.13,129.36" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="41.37,122.05 55.82,130.39 55.82,147.08 41.37,138.73" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="57.61,131.42 72.06,139.77 72.06,156.45 57.61,148.11" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="73.84,83.52 88.3,75.17 88.3,91.86 73.84,100.2" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="90.08,74.14 104.53,65.8 104.53,82.48 90.08,90.83" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="106.32,64.77 120.77,56.42 120.77,73.11 106.32,81.45" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="122.56,55.39 137.01,47.05 137.01,63.73 122.56,72.08" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="73.84,102.27 88.3,93.92 88.3,110.61 73.84,118.95" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="90.08,92.89 104.53,84.55 104.53,101.23 90.08,109.58" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="106.32,83.52 120.77,75.17 120.77,91.86 106.32,100.2" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="122.56,74.14 137.01,65.8 137.01,82.48 122.56,90.83" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="73.84,121.02 88.3,112.67 88.3,129.36 73.84,137.7" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="90.08,111.64 104.53,103.3 104.53,119.98 90.08,128.33" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="106.32,102.27 120.77,93.92 120.77,110.61 106.32,118.95" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="122.56,92.89 137.01,84.55 137.01,101.23 122.56,109.58" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="73.84,139.77 88.3,131.42 88.3,148.11 73.84,156.45" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="90.08,130.39 104.53,122.05 104.53,138.73 90.08,147.08" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="106.32,121.02 120.77,112.67 120.77,129.36 106.32,137.7" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="122.56,111.64 137.01,103.3 137.01,119.98 122.56,128.33" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><path d="M 72.95 8 L 137.9 45.5 L 72.95 83 L 8 45.5 Z" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><path d="M 8 45.5 L 72.95 83 L 72.95 158 L 8 120.5 Z" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><path d="M 72.95 83 L 137.9 45.5 L 137.9 120.5 L 72.95 158 Z" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><text x="72.95" y="186" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e2e8f0">After</text><text x="72.95" y="205" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#94a3b8">Rw2 U2 Rw2 Uw2 Rw2 Uw2</text></g></g></svg>
+      <figcaption>4×4 PLL parity: two paired edges are swapped. One common fix for this opposite-pair case is shown.</figcaption>
+    </figure>
+    <div class="alg">Rw2 U2 Rw2 Uw2 Rw2 Uw2</div>
+    <p class="lead">This recipe swaps the two paired edges on opposite sides. If your two swapped pairs sit next to each other,
+      one extra setup turn lines them up first. The video below covers that aligned case. Remember: none of this applies to a 5×5.</p>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">3</div><h2>Lookalike A: two edges swapped and corners wrong</h2></div>
+    <p class="lead">On a 5×5, the yellow roof may show two edges out of place. Look at the corners.
+      If the corners are out of place too, this is a normal <strong>T perm</strong>.</p>
+    <p class="lead">Hold the cube so the two correct corners sit on the <strong>left</strong> (the "headlights"). Then do:</p>
+    <div class="alg">R U R' U' R' F R2 U' R' U' R U R' F'</div>
+    <figure class="diagram">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 718.32 310" width="718.32" height="310" role="img" aria-label="&#x27;Two edges swapped&#x27; with corners out of place = a normal T perm"><rect width="100%" height="100%" fill="#0f172a"/><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#e2e8f0"/></marker></defs><text x="359.16" y="32" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#e2e8f0">&#x27;Two edges swapped&#x27; with corners out of place = a normal T perm</text><g transform="translate(109.21,58)"><g><polygon points="72.95,9.38 92.22,20.5 72.95,31.62 53.68,20.5" fill="#fde047" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="94.6,21.88 113.87,33 94.6,44.12 75.33,33" fill="#fde047" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="116.25,34.38 135.52,45.5 116.25,56.63 96.98,45.5" fill="#fde047" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="51.3,21.88 70.57,33 51.3,44.12 32.03,33" fill="#fde047" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="72.95,34.38 92.22,45.5 72.95,56.62 53.68,45.5" fill="#fde047" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="94.6,46.88 113.87,58 94.6,69.12 75.33,58" fill="#fde047" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="29.65,34.38 48.92,45.5 29.65,56.63 10.38,45.5" fill="#fde047" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="51.3,46.88 70.57,58 51.3,69.12 32.03,58" fill="#fde047" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="72.95,59.38 92.22,70.5 72.95,81.62 53.68,70.5" fill="#fde047" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="9.19,47.56 28.46,58.69 28.46,80.94 9.19,69.81" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="30.84,60.06 50.11,71.19 50.11,93.44 30.84,82.31" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="52.49,72.56 71.76,83.69 71.76,105.94 52.49,94.81" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="9.19,72.56 28.46,83.69 28.46,105.94 9.19,94.81" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="30.84,85.06 50.11,96.19 50.11,118.44 30.84,107.31" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="52.49,97.56 71.76,108.69 71.76,130.94 52.49,119.81" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="9.19,97.56 28.46,108.69 28.46,130.94 9.19,119.81" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="30.84,110.06 50.11,121.19 50.11,143.44 30.84,132.31" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="52.49,122.56 71.76,133.69 71.76,155.94 52.49,144.81" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="74.14,83.69 93.41,72.56 93.41,94.81 74.14,105.94" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="95.79,71.19 115.06,60.06 115.06,82.31 95.79,93.44" fill="#fb923c" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="117.44,58.69 136.71,47.56 136.71,69.81 117.44,80.94" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="74.14,108.69 93.41,97.56 93.41,119.81 74.14,130.94" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="95.79,96.19 115.06,85.06 115.06,107.31 95.79,118.44" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="117.44,83.69 136.71,72.56 136.71,94.81 117.44,105.94" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="74.14,133.69 93.41,122.56 93.41,144.81 74.14,155.94" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="95.79,121.19 115.06,110.06 115.06,132.31 95.79,143.44" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="117.44,108.69 136.71,97.56 136.71,119.81 117.44,130.94" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><path d="M 72.95 8 L 137.9 45.5 L 72.95 83 L 8 45.5 Z" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><path d="M 8 45.5 L 72.95 83 L 72.95 158 L 8 120.5 Z" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><path d="M 72.95 83 L 137.9 45.5 L 137.9 120.5 L 72.95 158 Z" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><text x="72.95" y="186" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e2e8f0">Before</text><text x="72.95" y="205" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#94a3b8">two edges + two corners swapped</text></g></g><line x1="302.66" y1="141" x2="324.66" y2="141" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ah)"/><g transform="translate(417.71,58)"><g><polygon points="72.95,9.38 92.22,20.5 72.95,31.62 53.68,20.5" fill="#fde047" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="94.6,21.88 113.87,33 94.6,44.12 75.33,33" fill="#fde047" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="116.25,34.38 135.52,45.5 116.25,56.63 96.98,45.5" fill="#fde047" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="51.3,21.88 70.57,33 51.3,44.12 32.03,33" fill="#fde047" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="72.95,34.38 92.22,45.5 72.95,56.62 53.68,45.5" fill="#fde047" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="94.6,46.88 113.87,58 94.6,69.12 75.33,58" fill="#fde047" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="29.65,34.38 48.92,45.5 29.65,56.63 10.38,45.5" fill="#fde047" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="51.3,46.88 70.57,58 51.3,69.12 32.03,58" fill="#fde047" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="72.95,59.38 92.22,70.5 72.95,81.62 53.68,70.5" fill="#fde047" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="9.19,47.56 28.46,58.69 28.46,80.94 9.19,69.81" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="30.84,60.06 50.11,71.19 50.11,93.44 30.84,82.31" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="52.49,72.56 71.76,83.69 71.76,105.94 52.49,94.81" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="9.19,72.56 28.46,83.69 28.46,105.94 9.19,94.81" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="30.84,85.06 50.11,96.19 50.11,118.44 30.84,107.31" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="52.49,97.56 71.76,108.69 71.76,130.94 52.49,119.81" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="9.19,97.56 28.46,108.69 28.46,130.94 9.19,119.81" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="30.84,110.06 50.11,121.19 50.11,143.44 30.84,132.31" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="52.49,122.56 71.76,133.69 71.76,155.94 52.49,144.81" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="74.14,83.69 93.41,72.56 93.41,94.81 74.14,105.94" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="95.79,71.19 115.06,60.06 115.06,82.31 95.79,93.44" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="117.44,58.69 136.71,47.56 136.71,69.81 117.44,80.94" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="74.14,108.69 93.41,97.56 93.41,119.81 74.14,130.94" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="95.79,96.19 115.06,85.06 115.06,107.31 95.79,118.44" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="117.44,83.69 136.71,72.56 136.71,94.81 117.44,105.94" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="74.14,133.69 93.41,122.56 93.41,144.81 74.14,155.94" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="95.79,121.19 115.06,110.06 115.06,132.31 95.79,143.44" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="117.44,108.69 136.71,97.56 136.71,119.81 117.44,130.94" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><path d="M 72.95 8 L 137.9 45.5 L 72.95 83 L 8 45.5 Z" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><path d="M 8 45.5 L 72.95 83 L 72.95 158 L 8 120.5 Z" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><path d="M 72.95 83 L 137.9 45.5 L 137.9 120.5 L 72.95 158 Z" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><text x="72.95" y="186" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e2e8f0">After</text><text x="72.95" y="205" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#94a3b8">T perm: R U R&#x27; U&#x27; R&#x27; F R2 U&#x27; R&#x27; U&#x27; R U R&#x27; F&#x27;</text></g></g></svg>
+      <figcaption>The T perm swaps two corners and two opposite edges at once. That is why both looked wrong.</figcaption>
+    </figure>
+    <p class="lead">The T perm keeps every piece yellow-side up. It only moves pieces around.</p>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">4</div><h2>Lookalike B: two edges swapped and corners fine</h2></div>
+    <p class="lead">What if the corners are all correct and only the edges look swapped? It is not a swap.
+      It is a three-edge cycle. Cubers call it a <strong>U perm</strong>.</p>
+    <p class="lead">Hold the one <strong>solved edge at the back</strong>. Then do:</p>
+    <div class="alg">R U' R U R U R U' R' U' R2</div>
+    <figure class="diagram">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 739.6 310" width="739.6" height="310" role="img" aria-label="&#x27;Two edges swapped&#x27; with corners solved = a 3-edge cycle (U perm)"><rect width="100%" height="100%" fill="#0f172a"/><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#e2e8f0"/></marker></defs><text x="369.8" y="32" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#e2e8f0">&#x27;Two edges swapped&#x27; with corners solved = a 3-edge cycle (U perm)</text><g transform="translate(154.85,58)"><g><polygon points="72.95,9.38 92.22,20.5 72.95,31.62 53.68,20.5" fill="#fde047" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="94.6,21.88 113.87,33 94.6,44.12 75.33,33" fill="#fde047" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="116.25,34.38 135.52,45.5 116.25,56.63 96.98,45.5" fill="#fde047" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="51.3,21.88 70.57,33 51.3,44.12 32.03,33" fill="#fde047" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="72.95,34.38 92.22,45.5 72.95,56.62 53.68,45.5" fill="#fde047" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="94.6,46.88 113.87,58 94.6,69.12 75.33,58" fill="#fde047" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="29.65,34.38 48.92,45.5 29.65,56.63 10.38,45.5" fill="#fde047" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="51.3,46.88 70.57,58 51.3,69.12 32.03,58" fill="#fde047" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="72.95,59.38 92.22,70.5 72.95,81.62 53.68,70.5" fill="#fde047" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="9.19,47.56 28.46,58.69 28.46,80.94 9.19,69.81" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="30.84,60.06 50.11,71.19 50.11,93.44 30.84,82.31" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="52.49,72.56 71.76,83.69 71.76,105.94 52.49,94.81" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="9.19,72.56 28.46,83.69 28.46,105.94 9.19,94.81" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="30.84,85.06 50.11,96.19 50.11,118.44 30.84,107.31" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="52.49,97.56 71.76,108.69 71.76,130.94 52.49,119.81" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="9.19,97.56 28.46,108.69 28.46,130.94 9.19,119.81" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="30.84,110.06 50.11,121.19 50.11,143.44 30.84,132.31" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="52.49,122.56 71.76,133.69 71.76,155.94 52.49,144.81" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="74.14,83.69 93.41,72.56 93.41,94.81 74.14,105.94" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="95.79,71.19 115.06,60.06 115.06,82.31 95.79,93.44" fill="#fb923c" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="117.44,58.69 136.71,47.56 136.71,69.81 117.44,80.94" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="74.14,108.69 93.41,97.56 93.41,119.81 74.14,130.94" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="95.79,96.19 115.06,85.06 115.06,107.31 95.79,118.44" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="117.44,83.69 136.71,72.56 136.71,94.81 117.44,105.94" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="74.14,133.69 93.41,122.56 93.41,144.81 74.14,155.94" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="95.79,121.19 115.06,110.06 115.06,132.31 95.79,143.44" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="117.44,108.69 136.71,97.56 136.71,119.81 117.44,130.94" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><path d="M 72.95 8 L 137.9 45.5 L 72.95 83 L 8 45.5 Z" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><path d="M 8 45.5 L 72.95 83 L 72.95 158 L 8 120.5 Z" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><path d="M 72.95 83 L 137.9 45.5 L 137.9 120.5 L 72.95 158 Z" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><text x="72.95" y="186" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e2e8f0">Before</text><text x="72.95" y="205" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#94a3b8">looks like two edges swapped — really 3 edges cycled</text></g></g><line x1="421.8" y1="141" x2="443.8" y2="141" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ah)"/><g transform="translate(501.85,58)"><g><polygon points="72.95,9.38 92.22,20.5 72.95,31.62 53.68,20.5" fill="#fde047" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="94.6,21.88 113.87,33 94.6,44.12 75.33,33" fill="#fde047" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="116.25,34.38 135.52,45.5 116.25,56.63 96.98,45.5" fill="#fde047" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="51.3,21.88 70.57,33 51.3,44.12 32.03,33" fill="#fde047" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="72.95,34.38 92.22,45.5 72.95,56.62 53.68,45.5" fill="#fde047" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="94.6,46.88 113.87,58 94.6,69.12 75.33,58" fill="#fde047" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="29.65,34.38 48.92,45.5 29.65,56.63 10.38,45.5" fill="#fde047" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="51.3,46.88 70.57,58 51.3,69.12 32.03,58" fill="#fde047" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="72.95,59.38 92.22,70.5 72.95,81.62 53.68,70.5" fill="#fde047" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="9.19,47.56 28.46,58.69 28.46,80.94 9.19,69.81" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="30.84,60.06 50.11,71.19 50.11,93.44 30.84,82.31" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="52.49,72.56 71.76,83.69 71.76,105.94 52.49,94.81" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="9.19,72.56 28.46,83.69 28.46,105.94 9.19,94.81" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="30.84,85.06 50.11,96.19 50.11,118.44 30.84,107.31" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="52.49,97.56 71.76,108.69 71.76,130.94 52.49,119.81" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="9.19,97.56 28.46,108.69 28.46,130.94 9.19,119.81" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="30.84,110.06 50.11,121.19 50.11,143.44 30.84,132.31" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="52.49,122.56 71.76,133.69 71.76,155.94 52.49,144.81" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="74.14,83.69 93.41,72.56 93.41,94.81 74.14,105.94" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="95.79,71.19 115.06,60.06 115.06,82.31 95.79,93.44" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="117.44,58.69 136.71,47.56 136.71,69.81 117.44,80.94" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="74.14,108.69 93.41,97.56 93.41,119.81 74.14,130.94" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="95.79,96.19 115.06,85.06 115.06,107.31 95.79,118.44" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="117.44,83.69 136.71,72.56 136.71,94.81 117.44,105.94" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="74.14,133.69 93.41,122.56 93.41,144.81 74.14,155.94" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="95.79,121.19 115.06,110.06 115.06,132.31 95.79,143.44" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><polygon points="117.44,108.69 136.71,97.56 136.71,119.81 117.44,130.94" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" stroke-linejoin="round" /><path d="M 72.95 8 L 137.9 45.5 L 72.95 83 L 8 45.5 Z" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><path d="M 8 45.5 L 72.95 83 L 72.95 158 L 8 120.5 Z" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><path d="M 72.95 83 L 137.9 45.5 L 137.9 120.5 L 72.95 158 Z" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><text x="72.95" y="186" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e2e8f0">After</text><text x="72.95" y="205" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#94a3b8">U perm: R U&#x27; R U R U R U&#x27; R&#x27; U&#x27; R2</text></g></g></svg>
+      <figcaption>One edge stays at the back. The other three edges rotate around it, one seat at a time.</figcaption>
+    </figure>
+    <p class="lead">Not solved after one go? Repeat the same recipe with the same grip. The edge at the back stays put.
+      At most two more runs finish it.</p>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">5</div><h2>Corners only? That is not parity either</h2></div>
+    <p class="lead">If the edges are fine and the corners are swapped or twisted, that is also a normal 3×3 case.
+      Go back to your 3×3 cards. Use the corner 3-cycle, then the corner twist.</p>
+    <div class="steps">
+      <div class="step"><span class="icon">🚩</span><h3>One edge flipped</h3><p>Real 5×5 parity. Go to page 5.</p></div>
+      <div class="arrow">➡️</div>
+      <div class="step"><span class="icon">🔁</span><h3>Edges + corners off</h3><p>Normal T perm. Case A above.</p></div>
+      <div class="arrow">➡️</div>
+      <div class="step"><span class="icon">🔄</span><h3>Only edges off</h3><p>Normal U perm. Case B above.</p></div>
+      <div class="arrow">➡️</div>
+      <div class="step"><span class="icon">📐</span><h3>Only corners off</h3><p>3×3 corner steps on page 2.</p></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">6</div><h2>Word Decoder 🔎</h2></div>
+    <p class="lead">When cubers talk about the end of a solve, here is what they really mean:</p>
+    <table class="glossary">
+      <thead><tr><th>Word</th><th>Plain meaning</th></tr></thead>
+      <tbody>
+        <tr><td>PLL</td><td>Permutation of the last layer. Putting the roof pieces in their final seats.</td></tr>
+        <tr><td>PLL parity</td><td>Two whole paired edges swapped on an even cube. Not possible on a 5×5.</td></tr>
+        <tr><td>T perm</td><td>Swaps two corners and two opposite edges.</td></tr>
+        <tr><td>U perm</td><td>Cycles three edges around the fourth. The fourth stays put.</td></tr>
+        <tr><td>Headlights</td><td>Two matching corner stickers on one side. Used to line up a T perm.</td></tr>
+        <tr><td>Dedge</td><td>A paired edge on a 4×4. Two wings joined into one train.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">▶</div><h2>Watch It Click Into Place</h2></div>
+    <p class="lead">This video shows all the normal 3×3 last-layer cases, including the T perm and the U perm.</p>
+    <div class="watch-grid">
+      <div class="watch-item">
+        <details class="player">
+          <summary><span class="play">▶</span> Rubik's Cube: Easy 2-Look PLL Tutorial (Beginner CFOP) <span class="chan">J Perm</span></summary>
+          <div class="vwrap"><iframe src="https://www.youtube-nocookie.com/embed/f_Yor-ydZjs?rel=0&modestbranding=1" title="Rubik's Cube: Easy 2-Look PLL Tutorial (Beginner CFOP) by J Perm" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        </details>
+        <a class="yt-link" href="https://www.youtube.com/watch?v=f_Yor-ydZjs" target="_blank" rel="noopener">Open on YouTube ↗</a>
+        <p class="watch-for"><strong>Watch for:</strong> how he finds the headlights first. The recipe only works from the right hold.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">🛠️</div><h2>Try It: these recipes are loops</h2></div>
+    <p class="lead">Start from a solved 3×3. Run the T perm twice. Then run the U perm three times.
+      Both times the cube returns home.</p>
+    <pre class="lab-box"><span class="c"># T perm: do it twice. two swaps undo each other.</span>
+R U R' U' R' F R2 U' R' U' R U R' F'
+R U R' U' R' F R2 U' R' U' R U R' F'
+
+<span class="c"># U perm: do it three times. three turns undo the cycle.</span>
+R U' R U R U R U' R' U' R2
+R U' R U R U R U' R' U' R2
+R U' R U R U R U' R' U' R2</pre>
+    <ul class="todo">
+      <li>Done when: the cube is solved again after the second T perm.</li>
+      <li>Done when: the cube is solved again after the third U perm.</li>
+      <li>Rollback: both recipes undo themselves in a few runs. Scramble if you lose your place.</li>
+    </ul>
+  </section>
+
+  <div class="takeaway">
+    <h2>The Whole Thing in One Breath 🧭</h2>
+    <p>A 5×5 has no PLL parity. Fixed centre tiles and middle riders keep it acting like a true 3×3 after reduction.
+      Only a 4×4 can swap two whole trains. If a 5×5 shows two edges out of place with corners wrong, it is a T perm.
+      If only the edges look off, it is a three-edge cycle called a U perm. Both are normal 3×3 cases with normal recipes.</p>
+  </div>
+
+  <div class="nextprev"><a href="../docs/05-oll-parity.html">← 5 · OLL parity</a><a href="../docs/07-cheatsheet.html">7 · Cheat sheet →</a></div>
+
+  <p class="credit">Text and diagrams: <a href="../LICENSE">CC BY-SA 4.0</a> · scripts: <a href="../scripts/LICENSE">MIT</a> · <a href="../CONTRIBUTING.md">how these pages are built</a>.</p>
+
+</div>
+</body>
+</html>

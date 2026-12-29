@@ -1,0 +1,114 @@
+  <section class="card">
+    <div class="section-head"><div class="badge">1</div><h2>The Big Idea: A cube is a team of pieces</h2></div>
+    <p class="lead">A Rubik's Cube is not 54 stickers. It is 26 little blocks that turn around six fixed centres.
+      Each piece carries its colours with it. You never paint a sticker. You move a piece home.</p>
+    <figure class="diagram">
+      {{diagram:01-cube-net}}
+      <figcaption>Every solved face is one colour. The centre sticker of each face decides that colour.</figcaption>
+    </figure>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">2</div><h2>Two cubes, one plan</h2></div>
+    <p class="lead">Start with the 3×3. Learn seven small steps. Then use the same steps on the 5×5.
+      The 5×5 just needs two setup jobs first: build the walls and couple the trains.</p>
+    <table class="glossary">
+      <thead><tr><th>Cube</th><th>The whole plan in one line</th></tr></thead>
+      <tbody>
+        <tr><td>3×3</td><td>Build a white layer. Fill the middle. Finish the yellow roof.</td></tr>
+        <tr><td>5×5</td><td>Build six tiled walls. Couple twelve three-car trains. Then solve it like a 3×3.</td></tr>
+        <tr><td>Parity</td><td>One flipped edge on the 5×5 is legal. One short dance fixes it.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">3</div><h2>Pick your path</h2></div>
+    <p class="lead">New to cubes? Go in order. Already solve a 3×3? Jump to the 5×5 or straight to parity.</p>
+    <div class="pillrow">
+      <a href="docs/01-cube-basics.html">1 · Cube basics</a>
+      <a href="docs/02-3x3-beginner.html">2 · Solve the 3×3</a>
+      <a href="docs/03-5x5-reduction.html">3 · Solve the 5×5</a>
+      <a href="docs/04-parity-explained.html">4 · Parity explained</a>
+      <a href="docs/05-oll-parity.html">5 · Fix edge parity</a>
+      <a href="docs/06-pll-parity.html">6 · PLL parity</a>
+      <a href="docs/07-cheatsheet.html">7 · Cheat sheet</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">4</div><h2>Word Decoder 🔎</h2></div>
+    <p class="lead">When cubers talk, here is what they really mean:</p>
+    <table class="glossary">
+      <thead><tr><th>Word</th><th>Plain meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Face</td><td>One flat side of the cube. There are six.</td></tr>
+        <tr><td>Centre</td><td>The middle piece of a face. On a 3×3 it never moves.</td></tr>
+        <tr><td>Edge</td><td>A piece with two colours. It sits between two faces.</td></tr>
+        <tr><td>Corner</td><td>A piece with three colours. It sits where three faces meet.</td></tr>
+        <tr><td>Algorithm</td><td>A short list of turns that does one job.</td></tr>
+        <tr><td>Parity</td><td>A state that is legal on a big cube but impossible on a 3×3.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">▶</div><h2>Watch It Click Into Place</h2></div>
+    <p class="lead">Two short videos show the whole journey. Open one when you want to see it move.</p>
+    <div class="watch-grid">
+      <div class="watch-item">
+        <details class="player">
+          <summary><span class="play">▶</span> Learn How to Solve a Rubik's Cube in 10 Minutes (Beginner Tutorial) <span class="chan">J Perm</span></summary>
+          <div class="vwrap"><iframe src="https://www.youtube-nocookie.com/embed/7Ron6MN45LY?rel=0&modestbranding=1" title="Learn How to Solve a Rubik's Cube in 10 Minutes (Beginner Tutorial) by J Perm" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        </details>
+        <a class="yt-link" href="https://www.youtube.com/watch?v=7Ron6MN45LY" target="_blank" rel="noopener">Open on YouTube ↗</a>
+        <p class="watch-for"><strong>Watch for:</strong> the four-move trigger <code>R U R' U'</code> coming back again and again.</p>
+      </div>
+      <div class="watch-item">
+        <details class="player">
+          <summary><span class="play">▶</span> Learn How to Solve a 5x5 in 8 Minutes (Beginner Tutorial) <span class="chan">J Perm</span></summary>
+          <div class="vwrap"><iframe src="https://www.youtube-nocookie.com/embed/d1I-jJlVwB4?rel=0&modestbranding=1" title="Learn How to Solve a 5x5 in 8 Minutes (Beginner Tutorial) by J Perm" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        </details>
+        <a class="yt-link" href="https://www.youtube.com/watch?v=d1I-jJlVwB4" target="_blank" rel="noopener">Open on YouTube ↗</a>
+        <p class="watch-for"><strong>Watch for:</strong> a solved edge being lifted into the top layer, then swapped with a messy one.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">🛠️</div><h2>Try It: the magic trigger</h2></div>
+    <p class="lead">Grab any 3×3 cube. Do these four moves slowly. Repeat the group until the cube looks solved again.</p>
+    <pre class="lab-box"><span class="c"># right face clockwise, top clockwise, right back, top back</span>
+R  U  R'  U'
+
+<span class="c"># do it six times in total. Count how many times before it fits.</span></pre>
+    <ul class="todo">
+      <li>Done when: after six rounds the cube is back to how you started.</li>
+      <li>Bonus: notice that it takes 6 rounds. That is why the trigger is safe to repeat.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">🎬</div><h2>Video credits</h2></div>
+    <p class="lead">All videos belong to their makers. This site links to them and never rehosts them. Thank you, cubers.</p>
+    <table class="glossary">
+      <thead><tr><th>Creator</th><th>Video used in this guide</th></tr></thead>
+      <tbody>
+        <tr><td>J Perm</td><td><a href="https://www.youtube.com/watch?v=7Ron6MN45LY">Learn How to Solve a Rubik's Cube in 10 Minutes (Beginner Tutorial)</a></td></tr>
+        <tr><td>J Perm</td><td><a href="https://www.youtube.com/watch?v=DepFQpJ5KqU">Beginner Method Rubik's Cube Example Solve</a></td></tr>
+        <tr><td>J Perm</td><td><a href="https://www.youtube.com/watch?v=d1I-jJlVwB4">Learn How to Solve a 5x5 in 8 Minutes (Beginner Tutorial)</a></td></tr>
+        <tr><td>J Perm</td><td><a href="https://www.youtube.com/watch?v=XrnMAf5R3oE">5x5 Beginner Method — Full Example Solve</a></td></tr>
+        <tr><td>M Cuberzz</td><td><a href="https://www.youtube.com/watch?v=vBaYJ7a-Bb4">4X4 and 5X5 Parity Tutorial (Made Easy in 3 mins)</a></td></tr>
+        <tr><td>Cuber Stu</td><td><a href="https://www.youtube.com/watch?v=IvW1Ee9g2Nc">4x4 &amp; 5x5 Rubik's Cube OLL Parity Tutorial</a></td></tr>
+        <tr><td>J Perm</td><td><a href="https://www.youtube.com/watch?v=f_Yor-ydZjs">Rubik's Cube: Easy 2-Look PLL Tutorial (Beginner CFOP)</a></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="takeaway">
+    <h2>The Whole Thing in One Breath 🧩</h2>
+    <p>A cube is 26 pieces moving around six fixed centres. You build it in layers: a white cross, a white layer,
+      a middle layer, then a yellow roof. On a 5×5 you first build six tiled walls and twelve three-car trains,
+      then play by the same 3×3 rules. If one 5×5 edge looks flipped, two outer riders swapped seats — one short
+      algorithm puts them back. That is all parity is.</p>
+  </div>

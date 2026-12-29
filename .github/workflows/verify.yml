@@ -13,7 +13,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Verify algorithms, diagrams, links and docs
+      - name: Rebuild diagrams and pages
+        run: |
+          python3 scripts/generate_diagrams.py
+          python3 scripts/build_site.py
+      - name: Verify algorithms, pages, diagrams, links and reading level
         run: python3 scripts/verify_guide.py
       - name: Check video links are live
         run: python3 scripts/verify_guide.py --online
+      - name: Check build is clean
+        run: git diff --exit-code

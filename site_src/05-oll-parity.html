@@ -1,0 +1,139 @@
+  <section class="card">
+    <div class="section-head"><div class="badge">1</div><h2>The Big Idea: One bench looks flipped</h2></div>
+    <p class="lead">Your 5×5 is reduced. The walls are solid. The trains are joined. But one edge on the yellow roof
+      looks flipped. Its two outer riders swapped seats. Nothing else is wrong.</p>
+    <figure class="diagram">
+      {{diagram:05-oll-parity-recognition}}
+      <figcaption>Hold yellow on top. Put the flipped edge at front-top. The two orange-outlined wings are the only wrong pieces.</figcaption>
+    </figure>
+    <h3>How to recognise it</h3>
+    <ul>
+      <li>All six walls are solved.</li>
+      <li>All other edges are joined and correct.</li>
+      <li><strong>Exactly one edge</strong> looks flipped. You can see its wings showing the wrong colour on top.</li>
+      <li>Corners do not matter yet. Leave them alone for now.</li>
+    </ul>
+    <div class="callout">
+      <p><strong>Two or more flipped edges?</strong> That is not parity. Go back to the yellow cross step on the 3×3 page.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">2</div><h2>The fix: one recipe, twenty turns</h2></div>
+    <p class="lead">Hold the bad edge at <strong>front-top</strong>. Then do this. Read the signs from the big-cube card on page 3.</p>
+    <div class="alg">2R2 B2 U2 2L U2 2R' U2 2R U2 F2 2R F2 2L' B2 2R2</div>
+    <table class="alg-table">
+      <thead><tr><th>Sign</th><th>What moves</th></tr></thead>
+      <tbody>
+        <tr><td><code>2R</code> and <code>2L</code></td><td>Only the second layer from the right or left. The outer faces never turn.</td></tr>
+        <tr><td><code>2R2</code></td><td>Turn that inner layer half a spin.</td></tr>
+        <tr><td><code>2R'</code></td><td>Turn that inner layer the other way.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout green">
+      <p><strong>What it does:</strong> it swaps just the two wing pieces of the front-top edge. The midge between them,
+        the walls, the corners, and every other edge stay exactly where they were.</p>
+    </div>
+    <h3>Memory aid: two bookends, three fillings</h3>
+    <p>Start and finish with the same little pair. The middle alternates right and left slices, always around <code>U2</code>,
+      <code>F2</code>, or <code>B2</code>.</p>
+    <div class="alg">2R2 B2 U2  |  2L U2 2R'  |  U2 2R U2 F2  |  2R F2 2L'  |  B2 2R2</div>
+    <p>Say it out loud a few times. "Two-R-two, B-two, U-two. Two-L, U-two, two-R-prime…"</p>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">3</div><h2>Follow it checkpoint by checkpoint</h2></div>
+    <p class="lead">The middle steps look horribly scrambled. That is normal. Do not stop to fix anything.
+      Keep going until the last chunk. Then the cube snaps back.</p>
+    <figure class="diagram">
+      {{diagram:05-oll-parity-steps}}
+      <figcaption>Start with one flipped edge. After chunk 5 the cube is solved. The mess in between is expected.</figcaption>
+    </figure>
+    <table class="alg-table">
+      <thead><tr><th>Chunk</th><th>Moves</th><th>What you see</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><code>2R2 B2 U2</code></td><td>The right slice moved. It looks messy.</td></tr>
+        <tr><td>2</td><td><code>2L U2 2R'</code></td><td>Still messy. Keep going.</td></tr>
+        <tr><td>3</td><td><code>U2 2R U2 F2</code></td><td>More slices. Walls shift for a moment.</td></tr>
+        <tr><td>4</td><td><code>2R F2 2L'</code></td><td>Almost home.</td></tr>
+        <tr><td>5</td><td><code>B2 2R2</code></td><td>Solved. The flipped edge is fixed.</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">After the last <code>2R2</code>, go back to where you were. If you were making the yellow cross,
+      finish that step on the 3×3 page.</p>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">4</div><h2>Word Decoder 🔎</h2></div>
+    <p class="lead">When cubers talk about this fix, here is what they really mean:</p>
+    <table class="glossary">
+      <thead><tr><th>Word</th><th>Plain meaning</th></tr></thead>
+      <tbody>
+        <tr><td>OLL parity</td><td>The same thing as edge parity. One edge flipped on the last layer.</td></tr>
+        <tr><td>Inner slice</td><td>A layer inside the cube, like <code>2R</code>. The outer face stays still.</td></tr>
+        <tr><td>Wing</td><td>An outer car of a tredge. One of the two riders who swapped seats.</td></tr>
+        <tr><td>Midge</td><td>The middle car of a tredge. It is not touched by this recipe.</td></tr>
+        <tr><td>Bookend</td><td>The matching start and end pair: <code>2R2 B2 U2</code> … <code>B2 2R2</code>.</td></tr>
+        <tr><td>Checkpoint</td><td>One chunk of the recipe, with a picture of what the cube should look like.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">▶</div><h2>Watch It Click Into Place</h2></div>
+    <p class="lead">Watch the parity fix on a real cube. Notice how calm the cuber stays while it looks scrambled.</p>
+    <div class="watch-grid">
+      <div class="watch-item">
+        <details class="player">
+          <summary><span class="play">▶</span> Learn How to Solve a 5x5 in 8 Minutes (Beginner Tutorial) <span class="chan">J Perm</span></summary>
+          <div class="vwrap"><iframe src="https://www.youtube-nocookie.com/embed/d1I-jJlVwB4?rel=0&modestbranding=1" title="Learn How to Solve a 5x5 in 8 Minutes (Beginner Tutorial) by J Perm" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        </details>
+        <a class="yt-link" href="https://www.youtube.com/watch?v=d1I-jJlVwB4&amp;t=386s" target="_blank" rel="noopener">Open on YouTube at the parity chapter (6:26) ↗</a>
+        <p class="watch-for"><strong>Watch for:</strong> which layers his fingers turn. They are the second layers, not the outer faces.</p>
+      </div>
+      <div class="watch-item">
+        <details class="player">
+          <summary><span class="play">▶</span> 4x4 &amp; 5x5 Rubik's Cube OLL Parity Tutorial <span class="chan">Cuber Stu</span></summary>
+          <div class="vwrap"><iframe src="https://www.youtube-nocookie.com/embed/IvW1Ee9g2Nc?rel=0&modestbranding=1" title="4x4 and 5x5 Rubik's Cube OLL Parity Tutorial by Cuber Stu" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        </details>
+        <a class="yt-link" href="https://www.youtube.com/watch?v=IvW1Ee9g2Nc" target="_blank" rel="noopener">Open on YouTube ↗</a>
+        <p class="watch-for"><strong>Watch for:</strong> a slower pass through the recipe, one move at a time.</p>
+      </div>
+    </div>
+    <div class="callout blue">
+      <p><strong>Different recipes are fine.</strong> Other tutorials teach other parity recipes. They all fix the same two wings.
+        The one here is chosen because it moves <em>only</em> those two pieces.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">🛠️</div><h2>Try It: learn it in five chunks</h2></div>
+    <p class="lead">Don't try the whole line at once. Do one chunk. Check the picture. Then add the next chunk.</p>
+    <pre class="lab-box"><span class="c"># hold the flipped edge at front-top. do one chunk at a time.</span>
+2R2 B2 U2
+
+<span class="c"># then</span>
+2L U2 2R'
+
+<span class="c"># then</span>
+U2 2R U2 F2
+
+<span class="c"># then</span>
+2R F2 2L'
+
+<span class="c"># then</span>
+B2 2R2</pre>
+    <ul class="todo">
+      <li>Done when: you can do all five chunks without peeking at the page.</li>
+      <li>Done when: the flipped edge is fixed and the walls never changed at the end.</li>
+      <li>Rollback: run the whole recipe twice from a solved cube. It flips and unflips the edge.</li>
+    </ul>
+  </section>
+
+  <div class="takeaway">
+    <h2>The Whole Thing in One Breath 🔄</h2>
+    <p>Edge parity means two outer riders on one 5×5 bench swapped seats. Hold the flipped edge at front-top.
+      Do <code>2R2 B2 U2</code>, then <code>2L U2 2R'</code>, then <code>U2 2R U2 F2</code>, then <code>2R F2 2L'</code>,
+      then <code>B2 2R2</code>. It uses inner slices only, so walls and corners stay put. The cube looks messy in the middle.
+      Ignore that. Finish the five chunks and the edge is fixed.</p>
+  </div>

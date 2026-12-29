@@ -1,0 +1,185 @@
+  <section class="card">
+    <div class="section-head"><div class="badge">1</div><h2>The Big Idea: Tiled walls and three-car trains</h2></div>
+    <p class="lead">A 5×5 edge is not one piece. It is three pieces in a row. Think of a little train:
+      a left car, a middle car, and a right car. A tredge is one whole train.</p>
+    <figure class="diagram">
+      {{diagram:03-piece-types}}
+      <figcaption>Walls are made of nine tiles. Each edge has two wings and one midge in the middle.</figcaption>
+    </figure>
+    <table class="glossary">
+      <thead><tr><th>Part</th><th>Plain meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Centre</td><td>One of nine tiles on a face. The very middle one never moves.</td></tr>
+        <tr><td>Wing</td><td>An outer car of a train. Two per edge.</td></tr>
+        <tr><td>Midge</td><td>The middle car. One per edge.</td></tr>
+        <tr><td>Tredge</td><td>The whole three-car train. Once joined, it acts like one 3×3 edge.</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">The plan is called <strong>reduction</strong>. First build six walls. Then couple twelve trains.
+      Then the cube acts just like a 3×3.</p>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">2</div><h2>Road signs for big cubes</h2></div>
+    <p class="lead">A 5×5 has more layers. You can turn two layers together. You can also turn just one inner layer.
+      Look at the orange outline to see exactly what moves.</p>
+    <figure class="diagram">
+      {{diagram:03-wide-moves}}
+      <figcaption>Wide moves grab two or three layers. A slice move like <code>2R</code> grabs only the second layer.</figcaption>
+    </figure>
+    <table class="alg-table">
+      <thead><tr><th>Sign</th><th>Layers that turn</th></tr></thead>
+      <tbody>
+        <tr><td><code>R</code></td><td>Outer right layer only.</td></tr>
+        <tr><td><code>Rw</code></td><td>The two rightmost layers together.</td></tr>
+        <tr><td><code>3Rw</code></td><td>The three rightmost layers together.</td></tr>
+        <tr><td><code>2R</code></td><td>Only the second layer from the right. The outer face stays still.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout blue">
+      <p><strong>Watch the differences:</strong> in <code>Rw</code> the outer face turns too. In <code>2R</code> it does not.
+        This one letter is the top cause of scrambled centres.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">3</div><h2>Job 1: Build the six tiled walls</h2></div>
+    <p class="lead">Your goal is a solid 3×3 block of one colour on every face. No recipes needed. Just plan and slide.</p>
+    <figure class="diagram">
+      {{diagram:03-centers-goal}}
+      <figcaption>Each face is a finished wall of nine matching tiles. The edges are still messy for now.</figcaption>
+    </figure>
+    <ol>
+      <li>Pick white. Build bars of three white tiles around the white centre.</li>
+      <li>Build the yellow wall next, on the opposite face. Keep white safe on one side.</li>
+      <li>Build the four side walls. A bar of three is your building block.</li>
+      <li>Line a bar up in an inner slice. Slide it onto its face with a wide move.</li>
+      <li>On the last walls, restore any wall you broke. Use the matching wide move backwards.</li>
+    </ol>
+    <div class="callout">
+      <p><strong>Trust the fixed centres.</strong> The middle tile of each face never moves. It tells you which colour belongs where.
+        White is opposite yellow. Green is opposite blue. Red is opposite orange.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">4</div><h2>Job 2: Couple the twelve trains</h2></div>
+    <p class="lead">Now join three matching pieces into one edge. Each joined edge is a tredge.
+      It will move as a single unit from now on.</p>
+    <figure class="diagram">
+      {{diagram:03-tredge}}
+      <figcaption>Left wing, midge, right wing. Same two colours, one team. That is one tredge.</figcaption>
+    </figure>
+    <ol>
+      <li>Find an edge whose three pieces share the same two colours.</li>
+      <li>Bring two matching pieces together with wide moves. This is slice, flip, slice back.</li>
+      <li>Is a piece upside down? Flip the front-right edge with <span class="alg">R U R' F R' F' R</span></li>
+      <li>Join the third piece to finish the tredge.</li>
+      <li>Lift the finished tredge into the top layer. Replace it with a <strong>messy</strong> edge. Move that one down.</li>
+      <li>Restore any walls you moved. Repeat for the rest.</li>
+      <li>For the last few edges use the slice-flip-slice trick. It is shown in the video at 5:35.</li>
+    </ol>
+    <div class="callout red">
+      <p><strong>Rule:</strong> never swap a finished tredge with another finished one. Always trade it for a messy edge.</p>
+    </div>
+    <figure class="diagram">
+      {{diagram:05-oll-parity-recognition}}
+      <figcaption>All paired except one edge that looks flipped? That is edge parity. One recipe on the next page fixes it.</figcaption>
+    </figure>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">5</div><h2>Job 3: Now it is just a 3×3</h2></div>
+    <p class="lead">Turn only the outer faces from now on. The walls act like fixed centres. Each tredge acts like one edge.
+      Use the recipes from your 3×3 cards.</p>
+    <table class="alg-table">
+      <thead><tr><th>3×3 step</th><th>Recipe to use</th></tr></thead>
+      <tbody>
+        <tr><td>White cross</td><td>intuitive. No recipe needed.</td></tr>
+        <tr><td>First layer corners</td><td><code>R U R' U'</code> repeat</td></tr>
+        <tr><td>Middle layer edge goes right</td><td><code>U R U' R' U' F' U F</code></td></tr>
+        <tr><td>Middle layer edge goes left</td><td><code>U' L' U L U F U' F'</code></td></tr>
+        <tr><td>Yellow cross</td><td><code>F R U R' U' F'</code> and <code>F U R U' R' F'</code></td></tr>
+        <tr><td>Line up the cross</td><td><code>R U R' U R U2 R' U</code> or the T perm</td></tr>
+        <tr><td>Place corners</td><td><code>U R' F R' B2 R F' R' B2 R2 U'</code></td></tr>
+        <tr><td>Twist corners</td><td><code>R' D' R D</code> repeat</td></tr>
+      </tbody>
+    </table>
+    <div class="callout green">
+      <p><strong>One surprise:</strong> on the yellow cross you may find exactly one edge flipped. That is 5×5 edge parity.
+        Fix it with the next page, then carry on. A 5×5 has no PLL parity. Every later last-layer case is a normal 3×3 case.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">6</div><h2>Word Decoder 🔎</h2></div>
+    <p class="lead">When big-cube cubers talk, here is what they really mean:</p>
+    <table class="glossary">
+      <thead><tr><th>Word</th><th>Plain meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Reduction</td><td>Shrink a 5×5 into a 3×3 problem: walls, then trains, then solve.</td></tr>
+        <tr><td>Centre</td><td>A tile in the 3×3 wall on a face.</td></tr>
+        <tr><td>Wing</td><td>An outer car of a tredge.</td></tr>
+        <tr><td>Midge</td><td>The middle car of a tredge. It behaves like a 3×3 edge.</td></tr>
+        <tr><td>Tredge</td><td>One finished edge: wing, midge, wing.</td></tr>
+        <tr><td>Wide move</td><td>Two layers turn together, like <code>Rw</code>.</td></tr>
+        <tr><td>Slice move</td><td>Only an inner layer turns, like <code>2R</code>.</td></tr>
+        <tr><td>Edge parity</td><td>Two wings swapped on one edge. Legal on a 5×5 only.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">▶</div><h2>Watch It Click Into Place</h2></div>
+    <p class="lead">See the whole reduction in eight minutes. Then watch a full example solve.</p>
+    <div class="watch-grid">
+      <div class="watch-item">
+        <details class="player">
+          <summary><span class="play">▶</span> Learn How to Solve a 5x5 in 8 Minutes (Beginner Tutorial) <span class="chan">J Perm</span></summary>
+          <div class="vwrap"><iframe src="https://www.youtube-nocookie.com/embed/d1I-jJlVwB4?rel=0&modestbranding=1" title="Learn How to Solve a 5x5 in 8 Minutes (Beginner Tutorial) by J Perm" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        </details>
+        <a class="yt-link" href="https://www.youtube.com/watch?v=d1I-jJlVwB4" target="_blank" rel="noopener">Open on YouTube ↗</a>
+        <p class="watch-for"><strong>Watch for:</strong> how he restores the walls after every wide move. That habit saves you.</p>
+        <ul class="watch-list">
+          <li><a href="https://www.youtube.com/watch?v=d1I-jJlVwB4&amp;t=0s">0:00</a> first centre bars</li>
+          <li><a href="https://www.youtube.com/watch?v=d1I-jJlVwB4&amp;t=84s">1:24</a> last bar</li>
+          <li><a href="https://www.youtube.com/watch?v=d1I-jJlVwB4&amp;t=150s">2:30</a> restore centres</li>
+          <li><a href="https://www.youtube.com/watch?v=d1I-jJlVwB4&amp;t=259s">4:19</a> edge pairing</li>
+          <li><a href="https://www.youtube.com/watch?v=d1I-jJlVwB4&amp;t=304s">5:04</a> lift into the top layer</li>
+          <li><a href="https://www.youtube.com/watch?v=d1I-jJlVwB4&amp;t=386s">6:26</a> parity</li>
+        </ul>
+      </div>
+      <div class="watch-item">
+        <details class="player">
+          <summary><span class="play">▶</span> 5x5 Beginner Method — Full Example Solve <span class="chan">J Perm</span></summary>
+          <div class="vwrap"><iframe src="https://www.youtube-nocookie.com/embed/XrnMAf5R3oE?rel=0&modestbranding=1" title="5x5 Beginner Method — Full Example Solve by J Perm" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        </details>
+        <a class="yt-link" href="https://www.youtube.com/watch?v=XrnMAf5R3oE" target="_blank" rel="noopener">Open on YouTube ↗</a>
+        <p class="watch-for"><strong>Watch for:</strong> which edge he chooses next, and how he keeps finished trains out of the way.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">🛠️</div><h2>Try It: find the three kinds of edge piece</h2></div>
+    <p class="lead">Hold a scrambled 5×5. Point to each piece as you name it. Then test a wide move and undo it.</p>
+    <pre class="lab-box"><span class="c"># find one wing: two colours, on the outer edge of an edge</span>
+<span class="c"># find its midge: same two colours, in the middle of that edge</span>
+
+<span class="c"># now twist two right layers together, then undo it</span>
+Rw    Rw'
+
+<span class="c"># walls should be exactly back where they started</span></pre>
+    <ul class="todo">
+      <li>Done when: you can point to a wing, a midge, and a fixed centre tile on your own cube.</li>
+      <li>Done when: <code>Rw</code> then <code>Rw'</code> leaves the cube exactly as it began.</li>
+    </ul>
+  </section>
+
+  <div class="takeaway">
+    <h2>The Whole Thing in One Breath 🚂</h2>
+    <p>On a 5×5, first build six tiled walls of nine matching centres. Then couple twelve trains: each train is a left wing,
+      a midge, and a right wing. Lift finished trains into the top layer and swap them with messy ones. Restore the walls each time.
+      Once every train is joined, turn only outer faces and solve the cube like a 3×3. If one edge looks flipped, that is
+      edge parity. One recipe fixes it.</p>
+  </div>

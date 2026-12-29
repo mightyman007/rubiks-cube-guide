@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cube Basics — Rubik's Cube, Explained with Pictures</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --indigo: #818cf8; --indigo-dark: #c7d2fe; --amber: #fbbf24;
+    --pink: #f472b6; --green: #4ade80; --purple: #a78bfa;
+    --ink: #e2e8f0; --muted: #94a3b8; --card: #111c2e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--ink); line-height: 1.6;
+    font-family: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+    background:
+      radial-gradient(circle at 10% 10%, #fde68a12 0, transparent 35%),
+      radial-gradient(circle at 90% 20%, #a5f3fc12 0, transparent 35%),
+      #0b1220;
+  }
+  .page { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+  header.hero { text-align: center; padding: 28px 16px 36px; }
+  .hero h1 {
+    font-family: 'Fredoka', 'Nunito', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.4rem); margin: 0 0 8px; color: var(--indigo-dark);
+    letter-spacing: -0.5px;
+  }
+  .hero h1 .emoji { display: inline-block; animation: wiggle 2.4s ease-in-out infinite; }
+  @keyframes wiggle { 0%,100% { transform: rotate(-6deg) scale(1); } 50% { transform: rotate(8deg) scale(1.12); } }
+  .hero p.sub { font-size: clamp(1.05rem, 2.2vw, 1.3rem); color: var(--muted); margin: 0 auto; max-width: 640px; }
+  section.card {
+    background: var(--card); border-radius: 28px; padding: 28px clamp(18px, 4vw, 40px) 34px;
+    margin: 28px 0; border: 3px solid #1e293b;
+    box-shadow: 0 10px 30px #1e293b14, 0 2px 0 #1e293b0a;
+  }
+  .section-head { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+  .badge {
+    flex: 0 0 auto; width: 46px; height: 46px; border-radius: 50%;
+    display: grid; place-items: center; font-family: 'Fredoka', sans-serif;
+    font-size: 1.4rem; color: #fff; background: #4f46e5; box-shadow: 0 4px 0 #312e81;
+  }
+  section.card h2 { font-family: 'Fredoka', 'Nunito', sans-serif; font-size: clamp(1.45rem, 3vw, 2rem); margin: 0; color: var(--indigo-dark); }
+  section.card h3 { font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 1.18rem; color: var(--indigo-dark); margin: 22px 0 6px; }
+  section.card p.lead { font-size: 1.12rem; color: var(--muted); margin: 8px 0 20px; }
+  section.card p { margin: 10px 0; }
+  section.card ul, section.card ol { margin: 8px 0 8px 1.25em; padding: 0; }
+  section.card li { margin: 6px 0; }
+  section.card a { color: var(--indigo); font-weight: 800; }
+  .diagram { margin: 0; }
+  .diagram svg { width: 100%; height: auto; display: block; border-radius: 20px; }
+  figcaption { text-align: center; font-size: .98rem; color: var(--muted); margin-top: 12px; font-style: italic; }
+
+  /* step cards */
+  .steps { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; justify-content: center; }
+  .step { flex: 1 1 190px; max-width: 220px; background: #16233a; border-radius: 20px; padding: 18px 14px; text-align: center; border: 3px solid #263449; }
+  .step:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 10px 18px #00000066; transition: .15s ease; }
+  .step .icon { font-size: 2.4rem; line-height: 1.1; display: block; margin-bottom: 6px; }
+  .step h3 { font-family: 'Fredoka', sans-serif; margin: 0 0 4px; font-size: 1.08rem; color: var(--indigo-dark); }
+  .step p { margin: 0; font-size: .95rem; color: var(--muted); }
+  .arrow { align-self: center; font-size: 1.6rem; color: #94a3b8; }
+  @media (max-width: 640px) { .arrow { display: none; } }
+
+  /* glossary */
+  .glossary { width: 100%; border-collapse: separate; border-spacing: 0 8px; font-size: 1rem; }
+  .glossary th { text-align: left; font-family: 'Fredoka', sans-serif; color: var(--indigo-dark); padding: 0 12px 4px; }
+  .glossary td { background: #16233a; padding: 12px 14px; }
+  .glossary tr td:first-child { border-radius: 14px 0 0 14px; font-weight: 800; }
+  .glossary tr td:last-child { border-radius: 0 14px 14px 0; color: var(--muted); }
+  .glossary td code { white-space: nowrap; }
+
+  /* closing box */
+  .takeaway { margin-top: 34px; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff; border-radius: 28px; padding: 28px 30px; text-align: center; box-shadow: 0 12px 30px #4f46e533; }
+  .takeaway h2 { font-family: 'Fredoka', sans-serif; margin: 0 0 8px; font-size: 1.7rem; }
+  .takeaway p { margin: 0 auto; max-width: 680px; font-size: 1.08rem; opacity: .95; }
+
+  /* top navigation between pages */
+  .topnav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 18px; }
+  .topnav a {
+    text-decoration: none; font-weight: 800; font-size: .9rem; color: var(--indigo-dark);
+    background: #111c2ee6; border: 2px solid #3730a3; border-radius: 999px; padding: 6px 14px;
+  }
+  .topnav a:hover { background: #1e1b4b; }
+  .topnav a[aria-current="page"] { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+
+  /* Watch: click-to-load YouTube (no JS, works offline until opened) */
+  .watch-grid { display: grid; gap: 16px; }
+  .watch-item { background: #16233a; border: 3px solid #263449; border-radius: 20px; padding: 14px 16px; }
+  details.player summary {
+    cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    font-family: 'Fredoka', sans-serif; color: var(--indigo-dark); font-size: 1.02rem;
+  }
+  details.player summary::-webkit-details-marker { display: none; }
+  details.player .play { background: #ef4444; color: #fff; border-radius: 999px; padding: 2px 10px; font-size: .85rem; }
+  details.player .chan { color: var(--muted); font-family: 'Nunito', sans-serif; font-weight: 700; font-size: .88rem; margin-left: auto; }
+  .vwrap { position: relative; padding-top: 56.25%; margin-top: 12px; border-radius: 14px; overflow: hidden; background: #0f172a; }
+  .vwrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .yt-link { display: inline-block; margin-top: 8px; font-weight: 800; color: var(--indigo); font-size: .92rem; text-decoration: none; }
+  .watch-for { margin: 6px 0 0; font-size: .95rem; color: var(--muted); }
+
+  /* algorithms and code */
+  code {
+    background: #0f172a; border: 1px solid #263449; border-radius: 6px; padding: 1px 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .9em; color: var(--amber); white-space: nowrap;
+  }
+  .alg {
+    display: block; background: #0f172a; border: 2px solid #263449; border-radius: 14px;
+    padding: 12px 16px; margin: 12px 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 1.02rem; color: var(--amber); overflow-x: auto; line-height: 1.7;
+  }
+  .alg-table { width: 100%; border-collapse: separate; border-spacing: 0 8px; font-size: .98rem; }
+  .alg-table th { text-align: left; font-family: 'Fredoka', sans-serif; color: var(--indigo-dark); padding: 0 12px 4px; }
+  .alg-table td { background: #16233a; padding: 10px 12px; vertical-align: top; }
+  .alg-table tr td:first-child { border-radius: 14px 0 0 14px; font-weight: 800; }
+  .alg-table tr td:last-child { border-radius: 0 14px 14px 0; }
+  .alg-table td code { white-space: normal; }
+
+  /* Try It */
+  .lab-box {
+    background: #0f172a; color: #e2e8f0; border-radius: 18px; padding: 16px 18px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .92rem; overflow-x: auto; line-height: 1.7; margin: 12px 0 0; white-space: pre-wrap;
+  }
+  .lab-box .c { color: #94a3b8; }
+  .todo { list-style: none; padding: 0; margin: 14px 0 0; }
+  .todo li { padding: 6px 0 6px 30px; position: relative; }
+  .todo li::before { content: "☐"; position: absolute; left: 4px; font-size: 1.15rem; color: var(--indigo); }
+  .callout { background: #2a1f0a; border: 3px solid #78350f; border-radius: 18px; padding: 14px 18px; margin: 16px 0 0; }
+  .callout.green { background: #0d2818; border-color: #166534; }
+  .callout.red { background: #2a1215; border-color: #7f1d1d; }
+  .callout.blue { background: #16324a; border-color: #38bdf8; }
+  .callout p:first-child { margin-top: 0; }
+  .callout p:last-child { margin-bottom: 0; }
+  .pillrow { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 16px; }
+  .pillrow a, .pillrow .pill {
+    background: #1e1b4b; border: 2px solid #3730a3; color: var(--indigo-dark);
+    border-radius: 999px; padding: 8px 16px; font-weight: 800; text-decoration: none; font-size: .93rem;
+  }
+  .nextprev { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+  .nextprev a {
+    text-decoration: none; font-weight: 800; color: var(--indigo-dark); background: #16233a;
+    border: 2px solid #3730a3; border-radius: 16px; padding: 10px 16px;
+  }
+  .nextprev a:hover { background: #1e1b4b; }
+  .credit { text-align: center; color: var(--muted); font-size: .92rem; margin-top: 26px; }
+  .credit a { color: var(--indigo); font-weight: 800; }
+  .watch-list { margin: 10px 0 0; padding-left: 1.2em; }
+  .watch-list a { color: var(--indigo); font-weight: 800; }
+  @media (max-width: 640px) {
+    .glossary th, .alg-table th { display: none; }
+    .glossary td, .alg-table td { display: block; border-radius: 0 !important; }
+    .glossary tr, .alg-table tr { display: block; margin-bottom: 10px; }
+    .glossary td:first-child, .alg-table td:first-child { border-radius: 14px 14px 0 0 !important; }
+    .glossary td:last-child, .alg-table td:last-child { border-radius: 0 0 14px 14px !important; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <nav class="topnav" aria-label="Site"><a href="../index.html">Hub</a><a href="../docs/01-cube-basics.html" aria-current="page">1 · Basics</a><a href="../docs/02-3x3-beginner.html">2 · 3×3</a><a href="../docs/03-5x5-reduction.html">3 · 5×5</a><a href="../docs/04-parity-explained.html">4 · Parity</a><a href="../docs/05-oll-parity.html">5 · OLL parity</a><a href="../docs/06-pll-parity.html">6 · PLL parity</a><a href="../docs/07-cheatsheet.html">7 · Cheat sheet</a></nav>
+
+  <header class="hero">
+    <h1><span class="emoji">🧱</span> Cube Basics, Explained with Pictures</h1>
+    <p class="sub">Meet the pieces, the colours, and the secret handshake called notation.</p>
+  </header>
+
+<section class="card">
+    <div class="section-head"><div class="badge">1</div><h2>The Big Idea: A town with six districts</h2></div>
+    <p class="lead">Picture the cube as a tiny town. It has six districts, one per colour. Each district keeps its own flag.
+      The whole puzzle is about walking pieces back to the district they belong to.</p>
+    <figure class="diagram">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 692 440" width="692" height="440" role="img" aria-label="The solved cube"><rect width="100%" height="100%" fill="#0f172a"/><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#e2e8f0"/></marker></defs><text x="346" y="32" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#e2e8f0">The solved cube</text><g transform="translate(156,58)"><g><text x="104" y="22" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#94a3b8">U</text><rect x="101.5" y="11.5" width="27" height="27" rx="3.0" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" /><rect x="131.5" y="11.5" width="27" height="27" rx="3.0" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" /><rect x="161.5" y="11.5" width="27" height="27" rx="3.0" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" /><rect x="101.5" y="41.5" width="27" height="27" rx="3.0" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" /><rect x="131.5" y="41.5" width="27" height="27" rx="3.0" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" /><rect x="161.5" y="41.5" width="27" height="27" rx="3.0" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" /><rect x="101.5" y="71.5" width="27" height="27" rx="3.0" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" /><rect x="131.5" y="71.5" width="27" height="27" rx="3.0" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" /><rect x="161.5" y="71.5" width="27" height="27" rx="3.0" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" /><text x="14" y="112" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#94a3b8">L</text><rect x="11.5" y="101.5" width="27" height="27" rx="3.0" fill="#fb923c" stroke="#0b1220" stroke-width="1.1" /><rect x="41.5" y="101.5" width="27" height="27" rx="3.0" fill="#fb923c" stroke="#0b1220" stroke-width="1.1" /><rect x="71.5" y="101.5" width="27" height="27" rx="3.0" fill="#fb923c" stroke="#0b1220" stroke-width="1.1" /><rect x="11.5" y="131.5" width="27" height="27" rx="3.0" fill="#fb923c" stroke="#0b1220" stroke-width="1.1" /><rect x="41.5" y="131.5" width="27" height="27" rx="3.0" fill="#fb923c" stroke="#0b1220" stroke-width="1.1" /><rect x="71.5" y="131.5" width="27" height="27" rx="3.0" fill="#fb923c" stroke="#0b1220" stroke-width="1.1" /><rect x="11.5" y="161.5" width="27" height="27" rx="3.0" fill="#fb923c" stroke="#0b1220" stroke-width="1.1" /><rect x="41.5" y="161.5" width="27" height="27" rx="3.0" fill="#fb923c" stroke="#0b1220" stroke-width="1.1" /><rect x="71.5" y="161.5" width="27" height="27" rx="3.0" fill="#fb923c" stroke="#0b1220" stroke-width="1.1" /><text x="104" y="112" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#94a3b8">F</text><rect x="101.5" y="101.5" width="27" height="27" rx="3.0" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="131.5" y="101.5" width="27" height="27" rx="3.0" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="161.5" y="101.5" width="27" height="27" rx="3.0" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="101.5" y="131.5" width="27" height="27" rx="3.0" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="131.5" y="131.5" width="27" height="27" rx="3.0" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="161.5" y="131.5" width="27" height="27" rx="3.0" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="101.5" y="161.5" width="27" height="27" rx="3.0" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="131.5" y="161.5" width="27" height="27" rx="3.0" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="161.5" y="161.5" width="27" height="27" rx="3.0" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><text x="194" y="112" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#94a3b8">R</text><rect x="191.5" y="101.5" width="27" height="27" rx="3.0" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" /><rect x="221.5" y="101.5" width="27" height="27" rx="3.0" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" /><rect x="251.5" y="101.5" width="27" height="27" rx="3.0" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" /><rect x="191.5" y="131.5" width="27" height="27" rx="3.0" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" /><rect x="221.5" y="131.5" width="27" height="27" rx="3.0" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" /><rect x="251.5" y="131.5" width="27" height="27" rx="3.0" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" /><rect x="191.5" y="161.5" width="27" height="27" rx="3.0" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" /><rect x="221.5" y="161.5" width="27" height="27" rx="3.0" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" /><rect x="251.5" y="161.5" width="27" height="27" rx="3.0" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" /><text x="284" y="112" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#94a3b8">B</text><rect x="281.5" y="101.5" width="27" height="27" rx="3.0" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" /><rect x="311.5" y="101.5" width="27" height="27" rx="3.0" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" /><rect x="341.5" y="101.5" width="27" height="27" rx="3.0" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" /><rect x="281.5" y="131.5" width="27" height="27" rx="3.0" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" /><rect x="311.5" y="131.5" width="27" height="27" rx="3.0" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" /><rect x="341.5" y="131.5" width="27" height="27" rx="3.0" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" /><rect x="281.5" y="161.5" width="27" height="27" rx="3.0" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" /><rect x="311.5" y="161.5" width="27" height="27" rx="3.0" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" /><rect x="341.5" y="161.5" width="27" height="27" rx="3.0" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" /><text x="104" y="202" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#94a3b8">D</text><rect x="101.5" y="191.5" width="27" height="27" rx="3.0" fill="#fde047" stroke="#0b1220" stroke-width="1.1" /><rect x="131.5" y="191.5" width="27" height="27" rx="3.0" fill="#fde047" stroke="#0b1220" stroke-width="1.1" /><rect x="161.5" y="191.5" width="27" height="27" rx="3.0" fill="#fde047" stroke="#0b1220" stroke-width="1.1" /><rect x="101.5" y="221.5" width="27" height="27" rx="3.0" fill="#fde047" stroke="#0b1220" stroke-width="1.1" /><rect x="131.5" y="221.5" width="27" height="27" rx="3.0" fill="#fde047" stroke="#0b1220" stroke-width="1.1" /><rect x="161.5" y="221.5" width="27" height="27" rx="3.0" fill="#fde047" stroke="#0b1220" stroke-width="1.1" /><rect x="101.5" y="251.5" width="27" height="27" rx="3.0" fill="#fde047" stroke="#0b1220" stroke-width="1.1" /><rect x="131.5" y="251.5" width="27" height="27" rx="3.0" fill="#fde047" stroke="#0b1220" stroke-width="1.1" /><rect x="161.5" y="251.5" width="27" height="27" rx="3.0" fill="#fde047" stroke="#0b1220" stroke-width="1.1" /><text x="190" y="310" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e2e8f0">Solved 3×3 — each face is one colour</text></g></g><text x="346" y="410" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#94a3b8">Western colour scheme: white up, yellow down, green front, blue back, red right, orange left</text></svg>
+      <figcaption>Six districts, one colour each. White is on top. Green faces you. Yellow hides underneath.</figcaption>
+    </figure>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">2</div><h2>Three kinds of neighbours</h2></div>
+    <p class="lead">Every little block is a piece. A piece can have one, two, or three colours. That tells you what it is.</p>
+    <figure class="diagram">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 705 318" width="705" height="318" role="img" aria-label="The three kinds of pieces"><rect width="100%" height="100%" fill="#0f172a"/><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#e2e8f0"/></marker></defs><text x="352.5" y="32" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#e2e8f0">The three kinds of pieces</text><g transform="translate(68.5,58)"><g><text x="8" y="21" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#e2e8f0">F</text><rect x="9.75" y="29.75" width="42.5" height="42.5" rx="4.6000000000000005" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="55.75" y="29.75" width="42.5" height="42.5" rx="4.6000000000000005" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="101.75" y="29.75" width="42.5" height="42.5" rx="4.6000000000000005" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="9.75" y="75.75" width="42.5" height="42.5" rx="4.6000000000000005" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="55.75" y="75.75" width="42.5" height="42.5" rx="4.6000000000000005" fill="#22c55e" stroke="#fbbf24" stroke-width="3.2" /><rect x="101.75" y="75.75" width="42.5" height="42.5" rx="4.6000000000000005" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="9.75" y="121.75" width="42.5" height="42.5" rx="4.6000000000000005" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="55.75" y="121.75" width="42.5" height="42.5" rx="4.6000000000000005" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="101.75" y="121.75" width="42.5" height="42.5" rx="4.6000000000000005" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><text x="77" y="194" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e2e8f0">Center</text><text x="77" y="213" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#94a3b8">1 per face — never moves on a 3×3</text></g></g><line x1="273" y1="145" x2="295" y2="145" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ah)"/><g transform="translate(307,58)"><g><text x="8" y="21" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#e2e8f0">F</text><rect x="9.75" y="29.75" width="42.5" height="42.5" rx="4.6000000000000005" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="55.75" y="29.75" width="42.5" height="42.5" rx="4.6000000000000005" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="101.75" y="29.75" width="42.5" height="42.5" rx="4.6000000000000005" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="9.75" y="75.75" width="42.5" height="42.5" rx="4.6000000000000005" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="55.75" y="75.75" width="42.5" height="42.5" rx="4.6000000000000005" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="101.75" y="75.75" width="42.5" height="42.5" rx="4.6000000000000005" fill="#22c55e" stroke="#fbbf24" stroke-width="3.2" /><rect x="9.75" y="121.75" width="42.5" height="42.5" rx="4.6000000000000005" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="55.75" y="121.75" width="42.5" height="42.5" rx="4.6000000000000005" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="101.75" y="121.75" width="42.5" height="42.5" rx="4.6000000000000005" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><text x="77" y="194" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e2e8f0">Edge</text><text x="77" y="213" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#94a3b8">2 per edge — 2 colours</text></g></g><line x1="473" y1="145" x2="495" y2="145" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ah)"/><g transform="translate(514,58)"><g><text x="8" y="21" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#e2e8f0">F</text><rect x="9.75" y="29.75" width="42.5" height="42.5" rx="4.6000000000000005" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="55.75" y="29.75" width="42.5" height="42.5" rx="4.6000000000000005" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="101.75" y="29.75" width="42.5" height="42.5" rx="4.6000000000000005" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="9.75" y="75.75" width="42.5" height="42.5" rx="4.6000000000000005" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="55.75" y="75.75" width="42.5" height="42.5" rx="4.6000000000000005" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="101.75" y="75.75" width="42.5" height="42.5" rx="4.6000000000000005" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="9.75" y="121.75" width="42.5" height="42.5" rx="4.6000000000000005" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="55.75" y="121.75" width="42.5" height="42.5" rx="4.6000000000000005" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="101.75" y="121.75" width="42.5" height="42.5" rx="4.6000000000000005" fill="#22c55e" stroke="#fbbf24" stroke-width="3.2" /><text x="77" y="194" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e2e8f0">Corner</text><text x="77" y="213" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#94a3b8">3 per corner — 3 colours</text></g></g></svg>
+      <figcaption>The centre is the flag. The edge is a bridge between two districts. The corner is a crossroads of three.</figcaption>
+    </figure>
+    <table class="glossary">
+      <thead><tr><th>Piece</th><th>How to spot it</th></tr></thead>
+      <tbody>
+        <tr><td>Centre</td><td>1 sticker. There is one per face. On a 3×3 it never leaves its home.</td></tr>
+        <tr><td>Edge</td><td>2 stickers, 2 colours. There are 12 edges.</td></tr>
+        <tr><td>Corner</td><td>3 stickers, 3 colours. There are 8 corners.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout blue">
+      <p><strong>Key rule:</strong> the centre flag decides the colour of its face. A solved face is not just one colour.
+        Its edge and corner colours must match the flags beside them too.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">3</div><h2>Clockwise means "as you look at it"</h2></div>
+    <p class="lead">Stand in front of a face. Turn it clockwise, like a clock on that wall. That is one turn.
+      Do it backwards and we call it "prime".</p>
+    <figure class="diagram">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1034 324" width="1034" height="324" role="img" aria-label="A clockwise face turn, seen straight at that face"><rect width="100%" height="100%" fill="#0f172a"/><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#e2e8f0"/></marker></defs><text x="517" y="32" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#e2e8f0">A clockwise face turn, seen straight at that face</text><g transform="translate(24,58)"><g><text x="8" y="21" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#e2e8f0">U</text><rect x="9.75" y="29.75" width="36.5" height="36.5" rx="4.0" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" /><rect x="49.75" y="29.75" width="36.5" height="36.5" rx="4.0" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" /><rect x="89.75" y="29.75" width="36.5" height="36.5" rx="4.0" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" /><rect x="9.75" y="69.75" width="36.5" height="36.5" rx="4.0" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" /><rect x="49.75" y="69.75" width="36.5" height="36.5" rx="4.0" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" /><rect x="89.75" y="69.75" width="36.5" height="36.5" rx="4.0" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" /><rect x="9.75" y="109.75" width="36.5" height="36.5" rx="4.0" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" /><rect x="49.75" y="109.75" width="36.5" height="36.5" rx="4.0" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" /><rect x="89.75" y="109.75" width="36.5" height="36.5" rx="4.0" fill="#f1f5f9" stroke="#0b1220" stroke-width="1.1" /><path d="M 36.68 100.18 A 34.8 34.8 0 1 1 99.32 100.18" fill="none" stroke="#e2e8f0" stroke-width="3.4" stroke-linecap="round" marker-end="url(#ah)"/><text x="68" y="176" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e2e8f0">U</text><text x="68" y="195" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#94a3b8">clockwise</text></g></g><line x1="166" y1="136" x2="188" y2="136" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ah)"/><g transform="translate(194,58)"><g><text x="8" y="21" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#e2e8f0">F</text><rect x="9.75" y="29.75" width="36.5" height="36.5" rx="4.0" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="49.75" y="29.75" width="36.5" height="36.5" rx="4.0" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="89.75" y="29.75" width="36.5" height="36.5" rx="4.0" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="9.75" y="69.75" width="36.5" height="36.5" rx="4.0" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="49.75" y="69.75" width="36.5" height="36.5" rx="4.0" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="89.75" y="69.75" width="36.5" height="36.5" rx="4.0" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="9.75" y="109.75" width="36.5" height="36.5" rx="4.0" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="49.75" y="109.75" width="36.5" height="36.5" rx="4.0" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><rect x="89.75" y="109.75" width="36.5" height="36.5" rx="4.0" fill="#22c55e" stroke="#0b1220" stroke-width="1.1" /><path d="M 36.68 100.18 A 34.8 34.8 0 1 1 99.32 100.18" fill="none" stroke="#e2e8f0" stroke-width="3.4" stroke-linecap="round" marker-end="url(#ah)"/><text x="68" y="176" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e2e8f0">F</text><text x="68" y="195" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#94a3b8">clockwise</text></g></g><line x1="336" y1="136" x2="358" y2="136" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ah)"/><g transform="translate(364,58)"><g><text x="8" y="21" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#e2e8f0">R</text><rect x="9.75" y="29.75" width="36.5" height="36.5" rx="4.0" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" /><rect x="49.75" y="29.75" width="36.5" height="36.5" rx="4.0" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" /><rect x="89.75" y="29.75" width="36.5" height="36.5" rx="4.0" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" /><rect x="9.75" y="69.75" width="36.5" height="36.5" rx="4.0" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" /><rect x="49.75" y="69.75" width="36.5" height="36.5" rx="4.0" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" /><rect x="89.75" y="69.75" width="36.5" height="36.5" rx="4.0" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" /><rect x="9.75" y="109.75" width="36.5" height="36.5" rx="4.0" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" /><rect x="49.75" y="109.75" width="36.5" height="36.5" rx="4.0" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" /><rect x="89.75" y="109.75" width="36.5" height="36.5" rx="4.0" fill="#ef4444" stroke="#0b1220" stroke-width="1.1" /><path d="M 36.68 100.18 A 34.8 34.8 0 1 1 99.32 100.18" fill="none" stroke="#e2e8f0" stroke-width="3.4" stroke-linecap="round" marker-end="url(#ah)"/><text x="68" y="176" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e2e8f0">R</text><text x="68" y="195" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#94a3b8">clockwise</text></g></g><line x1="506" y1="136" x2="528" y2="136" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ah)"/><g transform="translate(534,58)"><g><text x="8" y="21" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#e2e8f0">B</text><rect x="9.75" y="29.75" width="36.5" height="36.5" rx="4.0" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" /><rect x="49.75" y="29.75" width="36.5" height="36.5" rx="4.0" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" /><rect x="89.75" y="29.75" width="36.5" height="36.5" rx="4.0" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" /><rect x="9.75" y="69.75" width="36.5" height="36.5" rx="4.0" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" /><rect x="49.75" y="69.75" width="36.5" height="36.5" rx="4.0" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" /><rect x="89.75" y="69.75" width="36.5" height="36.5" rx="4.0" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" /><rect x="9.75" y="109.75" width="36.5" height="36.5" rx="4.0" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" /><rect x="49.75" y="109.75" width="36.5" height="36.5" rx="4.0" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" /><rect x="89.75" y="109.75" width="36.5" height="36.5" rx="4.0" fill="#3b82f6" stroke="#0b1220" stroke-width="1.1" /><path d="M 36.68 100.18 A 34.8 34.8 0 1 1 99.32 100.18" fill="none" stroke="#e2e8f0" stroke-width="3.4" stroke-linecap="round" marker-end="url(#ah)"/><text x="68" y="176" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e2e8f0">B</text><text x="68" y="195" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#94a3b8">clockwise</text></g></g><line x1="676" y1="136" x2="698" y2="136" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ah)"/><g transform="translate(704,58)"><g><text x="8" y="21" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#e2e8f0">L</text><rect x="9.75" y="29.75" width="36.5" height="36.5" rx="4.0" fill="#fb923c" stroke="#0b1220" stroke-width="1.1" /><rect x="49.75" y="29.75" width="36.5" height="36.5" rx="4.0" fill="#fb923c" stroke="#0b1220" stroke-width="1.1" /><rect x="89.75" y="29.75" width="36.5" height="36.5" rx="4.0" fill="#fb923c" stroke="#0b1220" stroke-width="1.1" /><rect x="9.75" y="69.75" width="36.5" height="36.5" rx="4.0" fill="#fb923c" stroke="#0b1220" stroke-width="1.1" /><rect x="49.75" y="69.75" width="36.5" height="36.5" rx="4.0" fill="#fb923c" stroke="#0b1220" stroke-width="1.1" /><rect x="89.75" y="69.75" width="36.5" height="36.5" rx="4.0" fill="#fb923c" stroke="#0b1220" stroke-width="1.1" /><rect x="9.75" y="109.75" width="36.5" height="36.5" rx="4.0" fill="#fb923c" stroke="#0b1220" stroke-width="1.1" /><rect x="49.75" y="109.75" width="36.5" height="36.5" rx="4.0" fill="#fb923c" stroke="#0b1220" stroke-width="1.1" /><rect x="89.75" y="109.75" width="36.5" height="36.5" rx="4.0" fill="#fb923c" stroke="#0b1220" stroke-width="1.1" /><path d="M 36.68 100.18 A 34.8 34.8 0 1 1 99.32 100.18" fill="none" stroke="#e2e8f0" stroke-width="3.4" stroke-linecap="round" marker-end="url(#ah)"/><text x="68" y="176" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e2e8f0">L</text><text x="68" y="195" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#94a3b8">clockwise</text></g></g><line x1="846" y1="136" x2="868" y2="136" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ah)"/><g transform="translate(874,58)"><g><text x="8" y="21" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#e2e8f0">D</text><rect x="9.75" y="29.75" width="36.5" height="36.5" rx="4.0" fill="#fde047" stroke="#0b1220" stroke-width="1.1" /><rect x="49.75" y="29.75" width="36.5" height="36.5" rx="4.0" fill="#fde047" stroke="#0b1220" stroke-width="1.1" /><rect x="89.75" y="29.75" width="36.5" height="36.5" rx="4.0" fill="#fde047" stroke="#0b1220" stroke-width="1.1" /><rect x="9.75" y="69.75" width="36.5" height="36.5" rx="4.0" fill="#fde047" stroke="#0b1220" stroke-width="1.1" /><rect x="49.75" y="69.75" width="36.5" height="36.5" rx="4.0" fill="#fde047" stroke="#0b1220" stroke-width="1.1" /><rect x="89.75" y="69.75" width="36.5" height="36.5" rx="4.0" fill="#fde047" stroke="#0b1220" stroke-width="1.1" /><rect x="9.75" y="109.75" width="36.5" height="36.5" rx="4.0" fill="#fde047" stroke="#0b1220" stroke-width="1.1" /><rect x="49.75" y="109.75" width="36.5" height="36.5" rx="4.0" fill="#fde047" stroke="#0b1220" stroke-width="1.1" /><rect x="89.75" y="109.75" width="36.5" height="36.5" rx="4.0" fill="#fde047" stroke="#0b1220" stroke-width="1.1" /><path d="M 36.68 100.18 A 34.8 34.8 0 1 1 99.32 100.18" fill="none" stroke="#e2e8f0" stroke-width="3.4" stroke-linecap="round" marker-end="url(#ah)"/><text x="68" y="176" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e2e8f0">D</text><text x="68" y="195" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#94a3b8">clockwise</text></g></g><text x="517" y="294" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#94a3b8">U, F, R, B, L, D — the apostrophe in R&#x27; means counter-clockwise</text></svg>
+      <figcaption>Each arrow shows a clockwise turn seen straight at that face. The bottom and left faces flip your point of view.</figcaption>
+    </figure>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">4</div><h2>Road signs: how to read notation</h2></div>
+    <p class="lead">Moves are written as short letters. This is not code you need to learn by heart.
+      Read it like a recipe. Do one move, then the next.</p>
+    <table class="alg-table">
+      <thead><tr><th>Sign</th><th>What you do</th></tr></thead>
+      <tbody>
+        <tr><td><code>U</code> <code>D</code> <code>L</code> <code>R</code> <code>F</code> <code>B</code></td><td>Turn that face clockwise 90°. Up, Down, Left, Right, Front, Back.</td></tr>
+        <tr><td><code>R'</code></td><td>Turn it the other way. The little mark means "reverse".</td></tr>
+        <tr><td><code>R2</code></td><td>Turn it 180°. Half a spin.</td></tr>
+        <tr><td><code>Rw</code></td><td>Turn the two right layers together. Called a wide move.</td></tr>
+        <tr><td><code>3Rw</code></td><td>Turn the three right layers together. Used on the 5×5.</td></tr>
+        <tr><td><code>2R</code></td><td>Turn only the second layer from the right. The outer face stays still.</td></tr>
+        <tr><td><code>x</code> <code>y</code> <code>z</code></td><td>Turn the whole cube over in your hands. This is a regrip.</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Read moves from left to right. Here is one full recipe:</p>
+    <div class="alg">R U R' U'</div>
+    <p>Right face clockwise. Top face clockwise. Right face back. Top face back. That is the whole recipe.</p>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">5</div><h2>Word Decoder 🔎</h2></div>
+    <p class="lead">When cubers shout these words, here is the plain meaning:</p>
+    <table class="glossary">
+      <thead><tr><th>Word</th><th>Plain meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Face</td><td>One flat side of the cube.</td></tr>
+        <tr><td>Centre</td><td>The middle piece on a face. The colour flag.</td></tr>
+        <tr><td>Edge</td><td>A two-colour piece between two faces.</td></tr>
+        <tr><td>Corner</td><td>A three-colour piece where three faces meet.</td></tr>
+        <tr><td>Clockwise</td><td>Like clock hands when you look straight at that face.</td></tr>
+        <tr><td>Prime</td><td>The reverse turn. Written with a mark like <code>R'</code>.</td></tr>
+        <tr><td>Algorithm</td><td>A fixed list of turns that does one job.</td></tr>
+        <tr><td>Wide move</td><td>Two layers turn together, like <code>Rw</code>.</td></tr>
+        <tr><td>Slice move</td><td>Only an inner layer turns, like <code>2R</code>.</td></tr>
+        <tr><td>Regrip</td><td>Turning the whole cube in your hands to get a better grip.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">▶</div><h2>Watch It Click Into Place</h2></div>
+    <p class="lead">Watch how a cuber holds the cube. The turns come from the fingers, not the wrist.</p>
+    <div class="watch-grid">
+      <div class="watch-item">
+        <details class="player">
+          <summary><span class="play">▶</span> Learn How to Solve a Rubik's Cube in 10 Minutes (Beginner Tutorial) <span class="chan">J Perm</span></summary>
+          <div class="vwrap"><iframe src="https://www.youtube-nocookie.com/embed/7Ron6MN45LY?rel=0&modestbranding=1" title="Learn How to Solve a Rubik's Cube in 10 Minutes (Beginner Tutorial) by J Perm" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        </details>
+        <a class="yt-link" href="https://www.youtube.com/watch?v=7Ron6MN45LY&amp;t=20s" target="_blank" rel="noopener">Open on YouTube at the white cross ↗</a>
+        <p class="watch-for"><strong>Watch for:</strong> how he holds the cube still and turns only one face at a time.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div class="badge">🛠️</div><h2>Try It: read a recipe out loud</h2></div>
+    <p class="lead">Hold any scrambled cube. Say each move out loud, then do it slowly.</p>
+    <pre class="lab-box"><span class="c"># say "right, up, right-prime, up-prime" as you turn</span>
+R  U  R'  U'
+
+<span class="c"># then try half spins</span>
+R2  U2
+
+<span class="c"># then reverse one face</span>
+F'</pre>
+    <ul class="todo">
+      <li>Done when: you can read the line <code>R U R' U'</code> without looking up the signs.</li>
+      <li>Done when: you can say which way <code>F'</code> turns without guessing.</li>
+    </ul>
+  </section>
+
+  <div class="takeaway">
+    <h2>The Whole Thing in One Breath 🧱</h2>
+    <p>A cube is a town of six colour districts. Centres are flags that never move. Edges are bridges with two colours.
+      Corners are crossroads with three. A letter like <code>R</code> turns the right district clockwise as you look at it.
+      A mark like <code>R'</code> turns it back. That is all the notation you need to start solving.</p>
+  </div>
+
+  <div class="nextprev"><a href="../index.html">← Hub</a><a href="../docs/02-3x3-beginner.html">2 · 3×3 →</a></div>
+
+  <p class="credit">Text and diagrams: <a href="../LICENSE">CC BY-SA 4.0</a> · scripts: <a href="../scripts/LICENSE">MIT</a> · <a href="../CONTRIBUTING.md">how these pages are built</a>.</p>
+
+</div>
+</body>
+</html>
